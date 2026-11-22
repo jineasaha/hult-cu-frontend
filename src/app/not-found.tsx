@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-[80vh] items-center justify-center overflow-hidden bg-[#F6F7FB] px-4 py-20">
+    <div className="relative flex min-h-[80vh] items-center justify-center overflow-hidden bg-[#F6F7FB] px-4 py-20">
       {/* Decorative background elements */}
       <div className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-[#E6007E]/[0.06] blur-3xl" />
       <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-[#0B1F3A]/[0.06] blur-3xl" />
@@ -69,6 +69,6 @@ export default function NotFound() {
           </div>
         </div>
       </Container>
-    </main>
+    </div>
   );
 }

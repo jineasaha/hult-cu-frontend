@@ -110,13 +110,21 @@ export function Footer() {
 
                   <FooterLink href="/">Home</FooterLink>
 
-                  <FooterLink href="/committee-recruitment">
-                    Recruitment
+                  <FooterLink href="/team-registration">
+                    Team Registration
                   </FooterLink>
 
-                  <FooterLink href="/#technical-sponsors">Sponsers</FooterLink>
+                  <FooterLink href="/#technical-sponsors">Sponsors</FooterLink>
 
-                  <FooterLink href="/#about">About Hult Prize</FooterLink>
+                  <FooterLink href="/about">About Hult Prize</FooterLink>
+
+                  <FooterLink href="/judges-investors">
+                    Judges &amp; Investors
+                  </FooterLink>
+
+                  <FooterLink href="/university-network">
+                    University Network
+                  </FooterLink>
 
                   <FooterLink href="/#timeline">Timeline</FooterLink>
                 </nav>

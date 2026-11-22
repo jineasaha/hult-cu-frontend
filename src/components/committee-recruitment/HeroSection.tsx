@@ -12,9 +12,9 @@ export function HeroSection() {
       {/* BASE ENVIRONMENT                                             */}
       {/* ============================================================ */}
       <div
-  className="pointer-events-none absolute inset-0"
-  style={{
-    background: `
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: `
       linear-gradient(
         100deg,
         #f0dce9 0%,
@@ -26,26 +26,26 @@ export function HeroSection() {
         #e7b3d0 100%
       )
     `,
-  }}
-/>
+        }}
+      />
 
-{/* Soft maroon glow — mobile / small screens only */}
-<div
-  className="pointer-events-none absolute -left-[180px] -top-[180px] h-[430px] w-[430px] rounded-full blur-[90px] lg:hidden"
-  style={{
-    background:
-      "radial-gradient(circle, rgba(108,32,70,0.30) 0%, rgba(137,57,98,0.18) 38%, rgba(194,115,157,0.08) 60%, transparent 74%)",
-  }}
-/>
+      {/* Soft maroon glow — mobile / small screens only */}
+      <div
+        className="pointer-events-none absolute -left-[180px] -top-[180px] h-[430px] w-[430px] rounded-full blur-[90px] lg:hidden"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(108,32,70,0.30) 0%, rgba(137,57,98,0.18) 38%, rgba(194,115,157,0.08) 60%, transparent 74%)",
+        }}
+      />
 
-{/* Soft maroon glow — mobile / small screens only */}
-<div
-  className="pointer-events-none absolute -bottom-[180px] -right-[180px] h-[470px] w-[470px] rounded-full blur-[95px] lg:hidden"
-  style={{
-    background:
-      "radial-gradient(circle, rgba(108,32,70,0.34) 0%, rgba(137,57,98,0.20) 38%, rgba(194,115,157,0.10) 60%, transparent 74%)",
-  }}
-/>
+      {/* Soft maroon glow — mobile / small screens only */}
+      <div
+        className="pointer-events-none absolute -bottom-[180px] -right-[180px] h-[470px] w-[470px] rounded-full blur-[95px] lg:hidden"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(108,32,70,0.34) 0%, rgba(137,57,98,0.20) 38%, rgba(194,115,157,0.10) 60%, transparent 74%)",
+        }}
+      />
 
       {/* ============================================================ */}
       {/* CENTER EDITORIAL LIGHT                                      */}
@@ -196,56 +196,55 @@ export function HeroSection() {
       <div className="pointer-events-none absolute right-[18%] top-[20%] hidden h-[270px] w-px bg-white/30 lg:block" />
 
       {/* ============================================================ */}
-{/* MOBILE / TABLET SOFT PINK ENVIRONMENT                       */}
-{/* ============================================================ */}
+      {/* MOBILE / TABLET SOFT PINK ENVIRONMENT                       */}
+      {/* ============================================================ */}
 
-<div className="pointer-events-none absolute inset-0 lg:hidden">
-  {/* Soft elegant pink base */}
-  <div
-    className="absolute inset-0"
-    style={{
-      background:
-        "linear-gradient(135deg, #f7e8f1 0%, #faedf3 35%, #f9eaf1 65%, #f6e3ed 100%)",
-    }}
-  />
+      <div className="pointer-events-none absolute inset-0 lg:hidden">
+        {/* Soft elegant pink base */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(135deg, #f7e8f1 0%, #faedf3 35%, #f9eaf1 65%, #f6e3ed 100%)",
+          }}
+        />
 
-  {/* Elegant maroon glow — top left */}
-  <div
-    className="absolute -left-[100px] -top-[85px] h-[240px] w-[320px] rounded-full blur-[70px]"
-    style={{
-      background:
-        "radial-gradient(circle at 48% 48%,  rgb(182, 63, 146) 3%, rgba(240, 153, 196, 0.93) 22%, rgba(243, 188, 216, 0.83) 44%, rgba(173,91,126,0.09) 63%, transparent 79%)",
-    }}
-  />
+        {/* Elegant maroon glow — top left */}
+        <div
+          className="absolute -left-[100px] -top-[85px] h-[240px] w-[320px] rounded-full blur-[70px]"
+          style={{
+            background:
+              "radial-gradient(circle at 48% 48%,  rgb(182, 63, 146) 3%, rgba(240, 153, 196, 0.93) 22%, rgba(243, 188, 216, 0.83) 44%, rgba(173,91,126,0.09) 63%, transparent 79%)",
+          }}
+        />
 
-  {/* Soft inner bloom from top-left */}
-  <div
-    className="absolute -left-[35px] -top-[35px] h-[180px] w-[210px] rounded-full blur-[45px]"
-    style={{
-      background:
-        "radial-gradient(circle, rgba(91,20,55,0.22) 0%, rgba(161, 92, 128, 0.1) 42%, transparent 72%)",
-    }}
-  />
+        {/* Soft inner bloom from top-left */}
+        <div
+          className="absolute -left-[35px] -top-[35px] h-[180px] w-[210px] rounded-full blur-[45px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(91,20,55,0.22) 0%, rgba(161, 92, 128, 0.1) 42%, transparent 72%)",
+          }}
+        />
 
-  {/* Elegant maroon glow — bottom right */}
-  <div
-    className="absolute -bottom-[120px] -right-[150px] h-[320px] w-[500px] rounded-full blur-[75px]"
-    style={{
-      background:
-        "radial-gradient(circle at 52% 52%, rgb(183, 81, 153) 3%, rgba(249, 174, 211, 0.93) 22%, rgba(243, 188, 216, 0.83) 44%, rgba(173,91,126,0.09) 63%, transparent 79%)",
-    }}
-  />
+        {/* Elegant maroon glow — bottom right */}
+        <div
+          className="absolute -bottom-[120px] -right-[150px] h-[320px] w-[500px] rounded-full blur-[75px]"
+          style={{
+            background:
+              "radial-gradient(circle at 52% 52%, rgb(183, 81, 153) 3%, rgba(249, 174, 211, 0.93) 22%, rgba(243, 188, 216, 0.83) 44%, rgba(173,91,126,0.09) 63%, transparent 79%)",
+          }}
+        />
 
-  {/* Soft inner bloom from bottom-right */}
-  <div
-    className="absolute -bottom-[35px] -right-[35px] h-[220px] w-[220px] rounded-full blur-[48px]"
-    style={{
-      background:
-        "radial-gradient(circle, rgba(91,20,55,0.24) 0%, rgba(213, 149, 182, 0.1) 44%, transparent 74%)",
-    }}
-  />
-</div>
-
+        {/* Soft inner bloom from bottom-right */}
+        <div
+          className="absolute -bottom-[35px] -right-[35px] h-[220px] w-[220px] rounded-full blur-[48px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(91,20,55,0.24) 0%, rgba(213, 149, 182, 0.1) 44%, transparent 74%)",
+          }}
+        />
+      </div>
 
       {/* ============================================================ */}
       {/* HERO CONTENT                                                */}
@@ -277,10 +276,7 @@ export function HeroSection() {
 
           <Reveal delay={0.15} duration={0.75} y={22}>
             <h1 className="mx-auto max-w-[950px] font-display text-[clamp(3rem,6.7vw,5.25rem)] font-bold leading-[0.94] tracking-[-0.055em]">
-
-              <span className="block text-[#171522]">
-                Join the team
-              </span>
+              <span className="block text-[#171522]">Join the team</span>
 
               <span className="block bg-gradient-to-r from-[#0F0F0F] via-[#E6007E] to-[#741E3F] bg-clip-text text-transparent">
                 behind the impact.
@@ -307,16 +303,16 @@ export function HeroSection() {
 
           <Reveal delay={0.38} duration={0.7} y={20}>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row">
-            
-            <Button
-              href="/docs/Final_Committee_List.pdf"
-              target="_blank"
-              size="lg"
-              variant="primary"
-              className="inline-flex h-12 items-center justify-center gap-3 rounded-full bg-[#E6007E] px-7 text-sm font-semibold text-white shrink-0 whitespace-nowrap px-4 py-2.5 hover:bg-[#CC2171] text-sm sm:px-5 sm:py-2.5 sm:text-sm lg:px-6 lg:py-3 lg:text-base"
-            >
-              Committee Recruitment Results
-            </Button>
+              <Button
+                href="/docs/Final_Committee_List.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                size="lg"
+                variant="primary"
+                className="inline-flex h-12 items-center justify-center gap-3 rounded-full bg-[#E6007E] px-7 text-sm font-semibold text-white shrink-0 whitespace-nowrap px-4 py-2.5 hover:bg-[#CC2171] text-sm sm:px-5 sm:py-2.5 sm:text-sm lg:px-6 lg:py-3 lg:text-base"
+              >
+                Committee Recruitment Results
+              </Button>
 
               <Link
                 href="#roles"
@@ -333,11 +329,8 @@ export function HeroSection() {
 
           <Reveal delay={0.5} duration={0.7} y={18}>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 text-[13px] text-[#302B35]">
-
               <span className="flex items-center gap-2.5">
-
                 <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-[#8E8E96] shadow-[0_5px_14px_rgba(40,30,45,0.14)]">
-
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -358,9 +351,7 @@ export function HeroSection() {
               <span className="hidden h-5 w-px bg-charcoal/15 sm:block" />
 
               <span className="flex items-center gap-2.5">
-
                 <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-[#8E8E96] shadow-[0_5px_14px_rgba(40,30,45,0.14)]">
-
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -373,7 +364,6 @@ export function HeroSection() {
                     <path d="M3.5 19c.5-3 2.5-5 5.5-5s5 2 5.5 5" />
                     <path d="M14.5 14.5c2.7.1 4.6 1.6 5 4.5" />
                   </svg>
-
                 </span>
 
                 <span className="font-semibold tracking-[-0.01em]">
@@ -401,7 +391,6 @@ export function HeroSection() {
             <span className="mt-[5px] h-[2px] w-12 bg-[#E6007E]" />
 
             <div>
-
               <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-[#5B3154]">
                 PEOPLE WITH PURPOSE
               </p>

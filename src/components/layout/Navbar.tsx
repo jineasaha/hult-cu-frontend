@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 
 import { Container } from "@/components/ui/Container";
@@ -78,7 +78,50 @@ const SOCIAL_LINKS = [
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
+  const menuRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const menu = menuRef.current;
+    if (!menu) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    const controls = () =>
+      Array.from(
+        menu.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+      );
+    document.body.style.overflow = "hidden";
+    controls()[0]?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+      if (event.key !== "Tab") return;
+      const items = controls();
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const handleDesktop = () => {
+      if (desktop.matches) setIsMenuOpen(false);
+    };
+    handleDesktop();
+    desktop.addEventListener("change", handleDesktop);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      desktop.removeEventListener("change", handleDesktop);
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
+  }, [isMenuOpen]);
   const closeMenu = () => {
     setIsMenuOpen(false);
   };
@@ -111,7 +154,9 @@ export function Navbar() {
 
     window.scrollTo({
       top: Math.max(0, targetPosition),
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
     });
   };
 
@@ -408,6 +453,10 @@ export function Navbar() {
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
+            ref={menuRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
             id="mobile-navigation"
             className="pointer-events-auto fixed inset-0 z-[60] lg:hidden"
             initial={{ opacity: 0 }}

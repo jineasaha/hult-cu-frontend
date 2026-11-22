@@ -1,0 +1,307 @@
+# Hult Prize CU: developer and AI-agent handover
+
+Last reviewed: **2026-11-23**. Source baseline: `e4dd22c` (`Improve SEO, add favicon and structured data`). This describes inspected source and local checks, not independently verified production behavior.
+
+## Start here
+
+This is the University of Calcutta Hult Prize OnCampus **2026–27** public website. It is a content-focused Next.js frontend: routes compose sections; content comes from local arrays and JSX. Use this document to find the relevant files without rereading the entire repository. Read affected source before editing, and treat newer source and current user instructions as authoritative.
+
+Read [README.md](../README.md) for setup and [DEV_WORKFLOW.md](DEV_WORKFLOW.md) for the team's Git workflow. Begin with `git status --short` and preserve existing changes. No local AGENTS.md file was found during this review; the user supplied project rules in the session, summarized below.
+
+### Project rules for future work
+
+- Inspect affected architecture, preserve business logic, reuse components/utilities, avoid unrelated edits and unnecessary dependencies.
+- Use **UI UX Pro Max** for frontend/UI work when available. Preserve the brand, use Tailwind first, support desktop/tablet/mobile and accessibility, and review the actual running UI before completion. Provide loading, empty, error, and success states where needed.
+- Write appropriate frontend component/interaction tests and regression tests for bug fixes. Backend functionality changes require automated unit/integration coverage, including invalid inputs, authorization, and relevant edge cases. If no test framework exists, inspect the stack and recommend one before adding it.
+- Run relevant tests, lint, type checks, and formatting. Report actual results; never weaken tests to make checks pass.
+- Explain major modifications first; ask before destructive actions. Do not discard user changes, reset hard, or force-push without permission. Use conventional commits.
+- Existing `docs/DEV_WORKFLOW.md` describes personal branches, updating from `main`, and merging completed work. Current user/session branch instructions take precedence. Workflow examples do not independently authorize rebasing shared history, pushing, or merging.
+
+## Repository boundary
+
+The frontend is its own Git repository, `hult-cu-frontend`, with origin `https://github.com/jineasaha/hult-cu-frontend.git`.
+
+The inspected parent workspace also contains a **separate** `hult-cu-backend` repository and `Hult_Prize_UC_Design_System_and_Ground_Rules.md`, plus a palette image and favicon ZIP. These are not included in a fresh frontend clone. Do not assume a monorepo, npm workspace, shared deployment, or working API integration.
+
+The parent design specification calls for a professional international innovation/social-impact identity, with white/charcoal foundations, restrained Hult pink, navy accents, and consistent typography. Its primary pink (`#E6007E`) differs from the implemented global token (`#D6318C`); some components use the former directly. Preserve the implemented theme unless asked to reconcile it.
+
+### Sibling backend scaffold
+
+Read-only inspection of `../hult-cu-backend` found:
+
+- Express **5.2.1**, TypeScript, ESM, `tsx`, dotenv, Helmet, default unrestricted CORS, and JSON body parsing.
+- `src/server.ts` defines only `GET /api/health`, returning `{ status: "ok", message: "Hult Prize CU backend is running" }`.
+- Server port: `PORT` or `5000`.
+- Scripts: `npm run dev` runs `tsx watch src/server.ts`; `npm start` runs `tsx src/server.ts`.
+- No database, authentication, application endpoints, test runner, or build script in inspected files.
+- No frontend caller currently uses it. The website runs without this server.
+
+The backend was not started or tested during this task. Reinspect its current source before extending it. Restrict CORS as appropriate if adding sensitive endpoints; implement tests for backend behavior changes. Do not modify the sibling repository as an incidental frontend change.
+
+## Stack, configuration, and commands
+
+| Concern         | Current implementation                                                                                            |
+| --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Framework       | Next.js 16.3.4 App Router; React/React DOM 19.2.8                                                                 |
+| Language        | Strict TypeScript; manifest `^5`, lockfile 5.9.3                                                                  |
+| Styling         | Tailwind 4, PostCSS `@tailwindcss/postcss`, CSS-first theme                                                       |
+| Motion/icons    | Framer Motion; Lucide React                                                                                       |
+| Class utilities | CVA variants, `clsx`, `tailwind-merge`                                                                            |
+| Fonts           | Manrope and DM Sans via `next/font/google`                                                                        |
+| Imports         | `@/*` resolves to `src/*`                                                                                         |
+| Next config     | `next.config.ts` exports an otherwise empty config                                                                |
+| Lint            | Flat `eslint.config.mjs`; Next Core Web Vitals and TypeScript rules                                               |
+| Install         | npm, lockfile v3; no pinned Node or package-manager version                                                       |
+| Node minimum    | Installed Next package declares >=20.9.0                                                                          |
+| Tests/CI        | Node built-in announcement regression tests; no general test script, frontend framework, or committed CI workflow |
+| Formatting      | No committed Prettier dependency/config; use available tooling                                                    |
+
+From the frontend root:
+
+```bash
+npm ci
+npm run dev
+```
+
+Development URL: [localhost:3000](http://localhost:3000). No backend or environment file is needed. For production, run `npm run build`, then `npm start` after a successful build. No static-export mode is configured. Google Fonts access is needed during font generation.
+
+Standard checks:
+
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+### Environment and API helper
+
+`src/lib/api.ts` reads `NEXT_PUBLIC_API_URL`, defaulting to `http://localhost:5000`. No current source imports/calls its exported `apiFetch`. Set it in ignored `.env.local` only if introducing integration. Public variables are browser-visible and must not contain secrets. There is no environment template.
+
+`apiFetch<T>(endpoint, options)` concatenates base URL and endpoint, adds a JSON content-type header, throws a status-based error for non-OK responses, and parses successful responses as JSON. It has no authentication, retry policy, runtime response validation, or empty-body handling. The generic type is not runtime validation. Establish real API contracts before wiring forms.
+
+`.gitignore` excludes `.env*`, `.next`, `out`, `build`, `node_modules`, `.vercel`, TypeScript build info, generated `next-env.d.ts`, and `.vscode`.
+
+## Architecture and data flow
+
+```text
+src/app/layout.tsx
+  -> fonts, global CSS, site metadata, Organization/WebSite JSON-LD
+  -> Navbar
+  -> main containing route children
+  -> Footer
+
+src/app/<route>/page.tsx
+  -> page metadata and ordered section components
+  -> section-local arrays/JSX or src/data datasets
+  -> shared presentation components and public assets
+```
+
+Pages are server components unless marked otherwise. Interactive sections use client components and local React state/effects. There is no global store, provider layer, authentication context, or persistent application state. Several visual sections are already client components for animation; keep new client boundaries focused.
+
+Assets in `public` use URLs rooted at `/`, without a `public` prefix. Images generally use `next/image`. No remote image host patterns are configured. Existing filenames include spaces and mixed case; preserve exact paths for case-sensitive deployments.
+
+## Route and section map
+
+### Homepage: `src/app/page.tsx`
+
+Sections render in this order, from `src/components/home/`:
+
+| Component                  | Responsibility / anchor                                                      |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| `Hero.tsx`                 | Cohort identity, official brochure download, introduction link               |
+| `UpcomingEventsTicker.tsx` | Announcements, controls, expandable all-announcements view; `#announcements` |
+| `TechnicalSponsors.tsx`    | Five IEEE sponsor logos; `#technical-sponsors`                               |
+| `AboutHultPrize.tsx`       | Competition introduction; `#about`                                           |
+| `EventTimeline.tsx`        | Five event phases and progress state; `#timeline`                            |
+| `FacultySection.tsx`       | Faculty cards and copy-email feedback; `#faculty`                            |
+| `StudentCommittee.tsx`     | Directorate and student teams; `#student-committee`                          |
+| `PreviousCohorts.tsx`      | Nine-image gallery with timer/manual controls; `#cohorts`                    |
+| `PartnerWithUs.tsx`        | Sponsorship CTA and contact link; `#partner`                                 |
+| `ContactSection.tsx`       | Grouped contacts and copy feedback; `#contact`                               |
+
+The current announcement is **Committee Selection Announced**, with `/docs/Final_Committee_List.pdf`. Its fallback destination is `/#student-committee`, which exists; the normal featured action opens the PDF.
+
+`EventTimeline` accepts `active`, `closed`, and `tba` statuses. Progress chooses the first active phase, otherwise the last closed phase. It switches layout using a 1024px window-width check. Current phases:
+
+1. Core Committee Recruitment — closed.
+2. Team Formation & Registration — TBA.
+3. Capacity Building Masterclasses — TBA.
+4. Final Event / On-Campus Pitch Competition — TBA.
+5. Regional & Global Steering — TBA.
+
+No dates or automatic status transitions are driven by an API or clock.
+
+### About: `src/app/about/page.tsx`
+
+`AboutMotion` injects route-specific animation CSS. Visible order from `src/components/about/`: `AboutHero`, `WhatIsHultPrize`, `SdgImpact`, `PrizeSection`, `OnCampusSection`, `BeyondCompetition`, `EvaluationCriteria`, `JourneySection`, `AboutClosing`.
+
+The filename is **`WhatisHultPrize.tsx`**, while its export is **`WhatIsHultPrize`**. Preserve import casing. `SdgImpact` owns SDG copy and uses local SDG images. `JourneySection` highlights the card nearest the viewport center during its nine-step journey. Prize, evaluation, and progression copy is local editorial content; confirm substantive changes with organizers.
+
+### Team registration: `src/app/team-registration/page.tsx`
+
+Visible order from `src/components/team-registration/`: `Hero`, `BeforeYouRegister`, `BuildYourTeam`, `ShapeAndProtect`, `PrepareAndPitch`, `EvaluationAndConduct`, `ParticipationCompliance`, `CompetitionUpdatesAgreement`.
+
+This is **guidance, not a registration submission form**. It provides a brochure and rules anchor; there is no submitted application, stored agreement, API call, or server-side validation. `BeforeYouRegister` contains cohort-specific eligibility content, including the February 28, 2027 age cutoff. These are published text, not verified backend rules.
+
+Anchors: `#before-you-register`, `#build-your-team`, `#shape-your-venture`, `#prepare-and-pitch`, `#evaluation-conduct`, `#participation-compliance`, `#confidentiality`, `#competition-updates-agreement`.
+
+### Judges and investors: `src/app/judges-investors/page.tsx`
+
+`JudgesInvestorsHero`, `MysteryJudges`, and `PeopleSection` render `currentJudges` and `people` from `src/data/judges-investors.ts`.
+
+Types in `src/types/judges-investors.ts`:
+
+- `Person`: `id`, `name`, `role`, `organization`, `education: string[]`, `image`, `linkedin`.
+- `CurrentJudge`: `id`, `revealed`, `name`, `role`, `organization`, `image`.
+
+Three current judges have `revealed: false` and empty identity fields. `MysteryJudges` branches on the flag; an empty judges array renders no section. To reveal someone, supply approved identity/image fields and set `revealed: true`. Do not invent or prematurely publish identities.
+
+`PeopleSection` conditionally displays biography details and LinkedIn links. Keep IDs unique and asset paths valid.
+
+### University network: `src/app/university-network/page.tsx`
+
+Imports `campuses` and `districts` from `src/data/university-network.ts`. It renders `#campuses` and `#colleges`. Helpers `DirectoryHeading`, `CampusRow`, `DistrictDirectory`, and `CollegeRow` live in the page file. College counts derive from array lengths. There is no search/filter, external fetch, or database.
+
+Types in `src/types/university-network.ts`: `Campus { name; commonlyKnownAs? }` and `District { name; colleges: string[] }`. Update the dataset instead of duplicating content in markup.
+
+### Committee recruitment: intentionally disabled
+
+`src/app/committee-recruitment/page.tsx` sets `RECRUITMENT_PAGE_ENABLED = false` and calls `notFound()`.
+
+Retained sections: `HeroSection`, `WhyJoinSection`, `WhoAreWeLookingForSection`, `CommitteeRolesSection`, `WhatWillYouDoSection`, `ImportantDetailsSection`, `BeforeYouApplySection`, `ContactSection`.
+
+Navbar recruitment navigation is commented out and the route is omitted from the sitemap. The active announcement is about upcoming team registration, not committee recruitment. **The footer now links to available public pages and does not link to the disabled route.** Reopening recruitment needs organizer authorization and review of the flag, navigation/footer, metadata, timeline, announcements, brochures, and real application destination. `BeforeYouApplySection` renders a disabled Applications closed button; the retained hero links to the final committee PDF.
+
+### Other routes
+
+- `src/app/not-found.tsx`: custom 404 with home/about links; used for disabled recruitment too.
+- `src/app/sitemap.ts`: `/sitemap.xml`, listing the five public content routes.
+- `src/app/robots.ts`: `/robots.txt`, allows all agents and links to the sitemap.
+- No `route.ts` API handlers, middleware, authentication routes, or dashboard found.
+
+## Shared UI, theme, and interactions
+
+Paths in this table are relative to `src/`.
+
+| File                                  | Contract / behavior                                                                                      |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `components/ui/Container.tsx`         | Centered responsive wrapper, default max width 1400px; accepts className                                 |
+| `components/ui/Section.tsx`           | Semantic section, responsive spacing, optional ID/class                                                  |
+| `components/ui/SectionHeading.tsx`    | Eyebrow, string title/description, left/center alignment                                                 |
+| `components/ui/Badge.tsx`             | Small branded label                                                                                      |
+| `components/ui/Button.tsx`            | href selects Next Link; otherwise native button; variants primary/secondary/outline/dark; sizes sm/md/lg |
+| `components/ui/Reveal.tsx`            | Once-in-view motion; configurable delay/duration/y; honors reduced motion                                |
+| `lib/utils.ts`                        | cn combines clsx and twMerge                                                                             |
+| `components/ui/AnnouncementModal.tsx` | Active session announcement mounted by root layout                                                       |
+
+`src/app/globals.css` owns CSS variables and Tailwind v4 `@theme inline`. Reuse utilities such as `bg-hult-pink`, `text-charcoal`, `bg-navy`, `font-display`, and `font-body`. Core implemented tokens include pink `#D6318C`, charcoal `#0F0F0F`, navy `#0B1F3A`, and white. Sections also contain literal colors, gradients, SVG artwork, and inline styles. Avoid changing those during unrelated work. There is no Tailwind config file; do not assume Tailwind v3 configuration.
+
+`Navbar.tsx` is a fixed frosted header with pathname-based active states and animated full-screen mobile navigation. On the homepage, section links use custom centered smooth scrolling; other pages navigate to `/#...`. Preserve IDs and account for the fixed header. Social URLs are duplicated in navbar and footer.
+
+Contacts use local state for copy feedback. Faculty email copying includes a textarea/execCommand fallback; other contact handlers log clipboard errors. Galleries/tickers manage local timers. Reduced-motion support exists in global CSS, Reveal, and selected components; verify JavaScript motion and scrolling separately.
+
+`AnnouncementModal` is mounted in the root layout and uses a native HTML dialog for modal focus handling, background isolation, and Escape dismissal. It opens after hydration once per tab session, using `sessionStorage` key `hult-cu-team-registration-announcement`; reloads and internal navigation do not reopen it. When storage is blocked it still opens and closes, but cannot remember a visit across reloads. Opening locks body scrolling; close/unmount restores the prior overflow value. Opening is deferred and canceled on cleanup for React Strict Mode.
+
+The current notice says registration is tentatively scheduled for the first week of December, encourages team/idea preparation, and states that all registrations must go through the official Hult Prize website. The main action is **Team registration guide** (`/team-registration`); the secondary is **About Hult Prize** (`/about`). These are informational destinations, not an open application portal. Update the copy and obtain the approved official registration URL when the portal opens. Change the storage key intentionally if a future notice must be shown again within existing sessions.
+
+Regression checks: `node --test tests/project-review.test.mjs`. Six dependency-free Node tests use Next's bundled SWC and a lifecycle harness to cover first/repeat sessions, unavailable storage, cleanup, action destinations/closure, scroll restoration, and copy. Browser checks complement this harness for real dialog and responsive behavior.
+
+## Content ownership and common updates
+
+Paths below are relative to `src/`.
+
+| Change                | Start here                                                      | Related checks                                               |
+| --------------------- | --------------------------------------------------------------- | ------------------------------------------------------------ |
+| Announcements         | `components/home/UpcomingEventsTicker.tsx`, announcements array | Valid href/PDF, expansion, nonempty array                    |
+| Timeline              | `components/home/EventTimeline.tsx`, phases array               | Progress, mobile/desktop, announcement consistency           |
+| Directorate/committee | `components/home/StudentCommittee.tsx`, directorate/teams       | Images, role/department, contact copies, final PDF           |
+| Faculty               | `components/home/FacultySection.tsx`, faculties                 | Photos, approved emails, clipboard feedback                  |
+| Organizer contacts    | `components/home/ContactSection.tsx`, contactGroups             | Separate recruitment contacts need review too                |
+| Technical sponsors    | `components/home/TechnicalSponsors.tsx`, technicalSponsors      | Logo paths and optional href                                 |
+| Sponsorship enquiries | `components/home/PartnerWithUs.tsx`                             | Uses the existing contact section; no form portal configured |
+| Gallery               | `components/home/PreviousCohorts.tsx`, cohortImages             | Alt text, timer, controls, initial index                     |
+| Judges/contributors   | `data/judges-investors.ts`, matching types                      | Approval, reveal flag, unique IDs, photos/links              |
+| Campuses/colleges     | `data/university-network.ts`                                    | Names, district grouping, duplicates                         |
+| Eligibility/rules     | Relevant `components/team-registration/` section                | Organizer approval, brochure and cohort dates                |
+| Recruitment           | `app/committee-recruitment/page.tsx` and components             | Flag, closed action, links, sitemap, copy                    |
+| Competition copy      | Relevant `components/about/` section                            | Homepage overview and brochure consistency                   |
+| Navigation/socials    | `components/layout/Navbar.tsx`, `Footer.tsx`                    | Mobile/desktop, cross-route anchors, disabled route          |
+| Theme/fonts           | `app/globals.css`, `app/layout.tsx`                             | Existing literal colors, visual review, font download        |
+| Domain/SEO            | Layout, sitemap, robots, route metadata                         | Canonicals, Open Graph, JSON-LD IDs, verification            |
+
+### Public assets
+
+- `public/brochure/official-brochure.pdf`: homepage and team-registration download.
+- `public/brochure/Committee Recruitment Brochure.pdf`: retained recruitment download.
+- `public/brochure/Student_coordinator_Recrutiment_Brochure.pdf`: additional asset; preserve filename spelling.
+- `public/docs/Final_Committee_List.pdf`: selection list linked in announcements and recruitment hero.
+- `public/images/`: logos, faculty, directorate, committee, cohorts, sponsors, judges-investors, sdgs, default, and cuHero.webp.
+- `public/favicon/`: favicon variants, touch/Android icons, site.webmanifest; `src/app/icon.png` also exists.
+- Starter SVGs remain in public; check usage before deleting assets.
+
+PDF contents were not reviewed or independently verified during this task.
+
+## SEO and deployment
+
+`app/layout.tsx` sets metadataBase to `https://hult-cu.vercel.app`, default/title-template metadata, description, Google verification, icons, manifest, and Open Graph defaults. Organization/WebSite JSON-LD escapes less-than characters. Public subpages define metadata/canonicals; home uses root defaults. Sitemap and robots have separate hardcoded base URL copies.
+
+No deployment workflow, vercel.json, Docker configuration, or hosting credentials are committed. The hostname suggests Vercel usage but does not establish project access, production branch, or environment settings. Confirm these when deploying. A domain change requires reviewing all three base URL locations and route metadata.
+
+## Known gaps and maintenance risks
+
+These are source observations, not fixes authorized by this documentation task.
+
+1. **No registration submission flow.** The registration page is guidance. Sponsorship uses the contact section; committee applications are closed and disabled.
+2. **Recruitment stays disabled.** Public footer navigation excludes this route; do not remove its feature gate incidentally.
+3. **Announcement fallback fixed.** The fallback now targets the existing student committee section; the PDF action is unchanged.
+4. **Gallery timer differs from its comment.** PreviousCohorts schedules one timeout from an effect with an empty dependency array. Automatic advancement does not schedule the next timeout; manual controls reset it. Review this if asked to fix continuous autoplay. Initial index is 4, so shrinking below five images also needs an index change.
+5. **Ticker assumes a nonempty list.** It indexes the current announcement and uses modulo by length. Add an empty state before supporting zero announcements.
+6. **Repeated content is not centralized.** Cohort labels, contacts, social links, brand literals, and domains appear in multiple places.
+7. **Nested main landmarks exist.** About, judges/investors, university network, and 404 include main inside the root layout's main. Review during accessibility work.
+8. **Interactions need accessibility review.** Test focus management, Escape behavior, keyboard access, clipboard failures, and reduced-motion behavior; no automated accessibility suite exists.
+9. **Local dependencies drifted.** Installed TypeScript differs from the locked frontend version; see checks below.
+10. **Competition facts need organizer confirmation.** Names, affiliations, eligibility, prizes, and progression are editorial copy, not externally verified facts from this review.
+
+## Verification during the initial documentation review
+
+The initial documentation task changed only README.md and handover.md. That initial review changed no runtime code, backend code, or dependencies; the later announcement update is described above. No automated test code was added for this documentation-only task.
+
+| Check              | Observed result on 2026-11-23                                                       |
+| ------------------ | ----------------------------------------------------------------------------------- |
+| `npx tsc --noEmit` | Passed, exit 0, using existing local dependencies                                   |
+| `npm run lint`     | Failed before source linting: typescript-eslint does not support TS 7.0             |
+| `npm run build`    | Failed fetching DM Sans and Manrope from Google Fonts in the restricted environment |
+| Application tests  | Not run; no configured runner or test script                                        |
+| Browser/UI review  | Not performed; no UI changes                                                        |
+
+Local runtime: Node 26.5.0/npm 11.6.2. The lockfile resolves TypeScript 5.9.3, while installed node_modules reported 7.0.2. A dependency-repair task should restore the locked install with npm ci and rerun checks before proposing version changes. Dependencies were not reinstalled here. Working font access is needed for the build; self-hosting fonts would be a separate implementation decision.
+
+## Future task checklist
+
+1. Read current instructions, this handover, and affected source; inspect Git status.
+2. Identify the route, data owner, business constraints, and intentional disabled states.
+3. Implement only the requested scope, preserving user changes and shared contracts.
+4. Add suitable behavior/regression tests; backend changes always require automated coverage.
+5. Format touched files and run relevant tests, lint, type checking, and build. UI changes require actual responsive and interaction review.
+6. Update this handover/README when architecture, commands, configuration, content ownership, flags, or known issues change. Date check results and remove resolved issues.
+7. Report changed files, actual results, blockers, and risks. Commit, push, merge, or deploy only within authorized scope.
+
+## Registration announcement update (2026-11-23)
+
+The root layout now mounts the registration announcement. The modal uses a native dialog, session storage, scroll restoration, the tentative December message, and guide/About links. Committee recruitment remains disabled. No dependencies or backend functionality changed.
+
+Validation: six Node regression tests passed, TypeScript passed, and browser review covered desktop, tablet (768px), mobile (390px), and a scrollable small-screen layout (320px). Both buttons reached the intended pages, reloads did not repeat the notice, and Escape closed it and restored scrolling. Lint still fails before inspecting source because installed TypeScript 7 is unsupported by typescript-eslint. The production build was also rerun and failed fetching DM Sans and Manrope from Google Fonts in the restricted environment. Formatting and diff whitespace checks passed. The regression harness tests lifecycle handlers, not browser-native focus semantics; browser checks complement it.
+
+## Horizontal actions and link audit (2026-11-23)
+
+Popup buttons now use two equal-width columns at every breakpoint, allowing labels to wrap on narrow screens. Footer navigation includes all public content pages, excludes disabled recruitment, and uses the corrected Sponsors label. The announcement fallback points to /#student-committee. Retained recruitment content uses a disabled button and closed copy. Unused commented sponsorship form markup was removed; enquiries still use the existing contact section.
+
+See [project review](REVIEW_ACTIONS.md). Repeat the audit using `node scripts/audit-links.mjs`; run all eight regression checks with `node --test tests/project-review.test.mjs`. The scanner follows static imports, validates literal destinations/anchors/assets, and ignores comments; dynamically constructed URLs need browser checks. No missing static local destinations/assets remained across 64 source files. Social links could not be independently verified and were retained. Public-page browser checks found no duplicate DOM IDs.
+
+The same audit corrected two broken Android icon URLs in public/favicon/site.webmanifest; both now point into /favicon/. Metadata and manifest icon destinations are included in the asset check.
+
+## Project sweep (2026-11-23)
+
+Current decisions, security/dependency findings, fixes and verification limits are in [REVIEW_ACTIONS.md](REVIEW_ACTIONS.md). That file supersedes historical verification/tooling notes above. This handover now lives in docs/. Earlier scripts/audit-links.mjs, LINK_AUDIT.md and announcement/project-links test files are absent in the current workspace; do not assume they exist from historical notes. Current regression command: `node --test tests/project-review.test.mjs` (eight tests).
+
+The gallery's old single-timeout bug is fixed; it now reschedules continuously every three seconds. At the user's request, gallery autoplay is always enabled and there is no pause/resume control; global reduced-motion transition styles remain. Empty/singleton ticker behavior and collapsed panel focusability are fixed. The mobile menu handles focus, Escape, scroll restoration and desktop resizing. Child pages no longer add nested main landmarks. Global Tailwind utility overrides were removed. The sibling backend was inspected without implementation changes; no clean dependency audit or production build can be claimed in this environment.

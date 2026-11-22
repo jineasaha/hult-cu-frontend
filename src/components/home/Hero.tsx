@@ -219,6 +219,7 @@ export function Hero() {
                 <Button
                   href="/brochure/official-brochure.pdf"
                   target="_blank"
+                  rel="noopener noreferrer"
                   size="lg"
                   variant="primary"
                   className="shrink-0 whitespace-nowrap px-4 py-2.5 text-sm sm:px-5 sm:py-2.5 sm:text-sm lg:px-6 lg:py-3 lg:text-base"

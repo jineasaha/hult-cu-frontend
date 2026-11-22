@@ -3,7 +3,7 @@ import { DM_Sans, Manrope } from "next/font/google";
 
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-// import { AnnouncementModal } from "@/components/ui/AnnouncementModal";
+import { AnnouncementModal } from "@/components/ui/AnnouncementModal";
 
 import "./globals.css";
 
@@ -71,20 +71,20 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": "https://hult-cu.vercel.app/#organization",
-      "name": "Hult Prize University of Calcutta",
-      "url": "https://hult-cu.vercel.app/",
-      "description":
+      name: "Hult Prize University of Calcutta",
+      url: "https://hult-cu.vercel.app/",
+      description:
         "Hult Prize OnCampus at the University of Calcutta supports student entrepreneurship and the development of innovative solutions to global challenges.",
     },
     {
       "@type": "WebSite",
       "@id": "https://hult-cu.vercel.app/#website",
-      "url": "https://hult-cu.vercel.app/",
-      "name": "Hult Prize University of Calcutta",
-      "description":
+      url: "https://hult-cu.vercel.app/",
+      name: "Hult Prize University of Calcutta",
+      description:
         "Official website for Hult Prize OnCampus at the University of Calcutta, featuring competition information, team registration, events and university initiatives.",
-      "inLanguage": "en-IN",
-      "publisher": {
+      inLanguage: "en-IN",
+      publisher: {
         "@id": "https://hult-cu.vercel.app/#organization",
       },
     },
@@ -105,6 +105,7 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
+        <AnnouncementModal />
         <Navbar />
 
         <main>{children}</main>

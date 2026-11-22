@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+
+import { useEffect, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -48,50 +49,30 @@ const cohortImages = [
 ];
 
 export function PreviousCohorts() {
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const [activeIndex, setActiveIndex] = useState(4);
+  const [activeIndex, setActiveIndex] = useState(
+    Math.min(4, cohortImages.length - 1),
+  );
 
-  /*
-   * Automatically change image every 3 seconds.
-   * The interval is recreated whenever activeIndex changes,
-   * meaning manual navigation also resets the 3-second timer.
-   */
-  const resetTimer = () => {
-    if (timerRef.current) {
-      clearTimeout(timerRef.current);
-    }
+  // Reschedule after each advance; effect cleanup also cancels on unmount.
+  useEffect(() => {
+    if (cohortImages.length < 2) return;
 
-    timerRef.current = setTimeout(() => {
+    const timer = setTimeout(() => {
       setActiveIndex((current) => (current + 1) % cohortImages.length);
     }, 3000);
-  };
 
-  useEffect(() => {
-    resetTimer();
+    return () => clearTimeout(timer);
+  }, [activeIndex]);
 
-    return () => {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current);
-      }
-    };
-  }, []);
-
-  const changeCohort = (index: number) => {
-    setActiveIndex(index);
-    resetTimer();
-  };
-
-  const goNext = () => {
+  const changeCohort = (index: number) => setActiveIndex(index);
+  const goNext = () =>
     setActiveIndex((current) => (current + 1) % cohortImages.length);
-    resetTimer();
-  };
-
-  const goPrevious = () => {
+  const goPrevious = () =>
     setActiveIndex(
       (current) => (current - 1 + cohortImages.length) % cohortImages.length,
     );
-    resetTimer();
-  };
+
+  if (cohortImages.length === 0) return null;
 
   return (
     <Section
@@ -170,7 +151,6 @@ export function PreviousCohorts() {
             </p>
           </div>
         </Reveal>
-
         {/* =====================================================
             DESKTOP EXPERIENCE
         ====================================================== */}
@@ -258,7 +238,8 @@ export function PreviousCohorts() {
 
                   <div className="absolute right-5 top-5 z-20 rounded-full bg-[#0F0F0F]/75 px-4 py-2 backdrop-blur-md">
                     <span className="font-sans text-[10px] font-bold tracking-[0.15em] text-white">
-                      {String(activeIndex + 1).padStart(2, "0")} / 09
+                      {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                      {String(cohortImages.length).padStart(2, "0")}
                     </span>
                   </div>
                 </div>
@@ -279,7 +260,7 @@ export function PreviousCohorts() {
                   <div
                     className="absolute left-0 top-[10px] h-[3px] transition-all duration-500"
                     style={{
-                      width: `${(activeIndex / 8) * 100}%`,
+                      width: `${(activeIndex / Math.max(1, cohortImages.length - 1)) * 100}%`,
                       backgroundColor: HULT_PINK,
                     }}
                   />
@@ -415,7 +396,8 @@ export function PreviousCohorts() {
 
                 <div className="absolute right-4 top-4 z-20 rounded-full bg-[#0F0F0F]/75 px-3 py-1.5 backdrop-blur-md">
                   <span className="font-sans text-[9px] font-bold tracking-[0.15em] text-white">
-                    {String(activeIndex + 1).padStart(2, "0")} / 09
+                    {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                    {String(cohortImages.length).padStart(2, "0")}
                   </span>
                 </div>
               </div>

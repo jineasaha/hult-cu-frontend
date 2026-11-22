@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -9,6 +8,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
 type Announcement = {
   title: string;
@@ -26,21 +26,19 @@ const announcements: Announcement[] = [
     title: "Committee Selection Announced",
     description:
       "The final selected committee list for Hult Prize OnCampus 2026–27, University of Calcutta, is now available.",
-    href: "#committee-selection",
+    href: "/#student-committee",
     brochureHref: "/docs/Final_Committee_List.pdf",
     featured: true,
   },
-
 ];
 
 export default function UpcomingEventsTicker() {
+  const shouldReduceMotion = useReducedMotion();
   const [current, setCurrent] = useState(0);
   const [animate, setAnimate] = useState(true);
   const [showAll, setShowAll] = useState(false);
 
-  const transitionTimeout = useRef<ReturnType<typeof setTimeout> | null>(
-    null
-  );
+  const transitionTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const changeAnnouncement = (direction: "next" | "prev") => {
     if (transitionTimeout.current) {
@@ -55,9 +53,7 @@ export default function UpcomingEventsTicker() {
           return (previous + 1) % announcements.length;
         }
 
-        return previous === 0
-          ? announcements.length - 1
-          : previous - 1;
+        return previous === 0 ? announcements.length - 1 : previous - 1;
       });
 
       setAnimate(true);
@@ -73,7 +69,7 @@ export default function UpcomingEventsTicker() {
   };
 
   useEffect(() => {
-    if (showAll) {
+    if (showAll || shouldReduceMotion || announcements.length < 2) {
       return;
     }
 
@@ -84,7 +80,7 @@ export default function UpcomingEventsTicker() {
     return () => {
       clearTimeout(timer);
     };
-  }, [current, showAll]);
+  }, [current, showAll, shouldReduceMotion]);
 
   useEffect(() => {
     return () => {
@@ -95,6 +91,8 @@ export default function UpcomingEventsTicker() {
   }, []);
 
   const announcement = announcements[current];
+
+  if (!announcement) return null;
 
   return (
     <section
@@ -166,9 +164,7 @@ export default function UpcomingEventsTicker() {
 
           <div
             className={`relative z-10 w-full transform transition-[opacity,transform] duration-500 ease-out ${
-              animate
-                ? "translate-x-0 opacity-100"
-                : "-translate-x-3 opacity-0"
+              animate ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"
             }`}
           >
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
@@ -192,8 +188,8 @@ export default function UpcomingEventsTicker() {
 
                 {/* Title */}
                 <h3 className="max-w-3xl font-display text-lg font-bold leading-tight tracking-[-0.025em] text-white sm:text-xl md:text-[31px]">
-  {announcement.title}
-</h3>
+                  {announcement.title}
+                </h3>
 
                 {/* Description */}
                 <p
@@ -221,7 +217,6 @@ export default function UpcomingEventsTicker() {
                     }`}
                   >
                     View Final Committee List
-
                     <ExternalLink className="h-4 w-4 text-white transition-transform duration-300 group-hover:translate-x-0.5" />
                   </a>
                 ) : (
@@ -234,7 +229,6 @@ export default function UpcomingEventsTicker() {
                     }}
                   >
                     Learn More
-
                     <span className="text-base transition-transform duration-300 group-hover:translate-x-1">
                       →
                     </span>
@@ -251,6 +245,7 @@ export default function UpcomingEventsTicker() {
           <button
             type="button"
             onClick={prev}
+            disabled={announcements.length < 2}
             aria-label="Previous announcement"
             className="group flex h-12 w-14 items-center justify-center border-r border-white/10 transition-colors duration-300 hover:bg-white/[0.05] md:h-auto md:w-[54px]"
           >
@@ -261,6 +256,7 @@ export default function UpcomingEventsTicker() {
           <button
             type="button"
             onClick={() => setShowAll((previous) => !previous)}
+            aria-controls="all-announcements"
             aria-expanded={showAll}
             className="group flex h-12 min-w-0 flex-1 items-center justify-center gap-2 border-r border-white/10 px-4 text-[9px] font-bold uppercase tracking-[0.2em] text-white/45 transition-all duration-300 hover:bg-white/[0.025] hover:text-white sm:text-[10px] md:h-auto md:w-[145px] md:flex-none md:px-3"
           >
@@ -279,6 +275,7 @@ export default function UpcomingEventsTicker() {
           <button
             type="button"
             onClick={next}
+            disabled={announcements.length < 2}
             aria-label="Next announcement"
             className="group relative z-10 flex h-12 w-14 shrink-0 items-center justify-center border-r border-white/10 transition-colors duration-300 hover:bg-white/[0.05] md:h-auto md:w-[54px]"
           >
@@ -289,6 +286,8 @@ export default function UpcomingEventsTicker() {
 
       {/* Expanded updates */}
       <div
+        id="all-announcements"
+        inert={!showAll}
         className={`grid transition-[grid-template-rows] duration-500 ease-out ${
           showAll ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
@@ -332,8 +331,6 @@ export default function UpcomingEventsTicker() {
                     )}
 
                     <div className="min-w-0">
-                      
-
                       <h4
                         className={`font-display font-bold mt-5 tracking-[-0.025em] transition-colors duration-300 group-hover:text-hult-pink-light ${
                           item.featured
@@ -363,7 +360,6 @@ export default function UpcomingEventsTicker() {
                           }`}
                         >
                           View Final Committee List
-
                           <ExternalLink className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                         </a>
                       ) : (
@@ -376,7 +372,6 @@ export default function UpcomingEventsTicker() {
                           }}
                         >
                           View Update
-
                           <span className="text-base transition-transform duration-300 group-hover:translate-x-1">
                             →
                           </span>

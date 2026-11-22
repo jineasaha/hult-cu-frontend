@@ -1,15 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ArrowDownToLine, ArrowUpRight, Handshake } from "lucide-react";
+import { ArrowUpRight, Handshake } from "lucide-react";
 
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 
 const MAROON = "#7A1F3D";
-
-const SPONSORSHIP_FORM_HREF = "#";
 
 export function PartnerWithUs() {
   return (
@@ -147,18 +145,6 @@ export function PartnerWithUs() {
                     ========================================== */}
 
                     <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                      {/* Sponsorship Form Download */}
-
-                      {/* <a
-                        href={SPONSORSHIP_FORM_HREF}
-                        download
-                        className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full px-7 py-3 font-sans text-sm font-bold text-white shadow-[0_8px_24px_rgba(122,31,61,0.22)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(122,31,61,0.30)]"
-                        style={{ backgroundColor: MAROON, color: "white" }}
-                      >
-                        Become a Sponsor
-                        <ArrowDownToLine className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-                      </a> */}
-
                       {/* Contact */}
 
                       <a
@@ -169,13 +155,6 @@ export function PartnerWithUs() {
                         <ArrowUpRight className="h-4 w-4" />
                       </a>
                     </div>
-
-                    {/* Small form note */}
-
-                    {/* <p className="mt-4 font-sans text-[11px] leading-5 text-[#88858A]">
-                      Download the sponsorship form to explore the opportunity
-                      and get started.
-                    </p> */}
                   </div>
                 </div>
 

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function UniversityNetwork() {
   return (
-    <main className="overflow-hidden">
+    <div className="overflow-hidden">
       {/* ============================================================
           HERO
       ============================================================ */}
@@ -94,8 +94,8 @@ export default function UniversityNetwork() {
               </Reveal>
 
               {/* ========================================================
-            CTA BUTTONS
-        ======================================================== */}
+                    CTA BUTTONS
+                ======================================================== */}
 
               <Reveal delay={0.34}>
                 <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
@@ -232,7 +232,7 @@ export default function UniversityNetwork() {
           </div>
         </Container>
       </Section>
-    </main>
+    </div>
   );
 }
 

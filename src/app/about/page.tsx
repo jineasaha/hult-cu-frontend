@@ -31,7 +31,7 @@ export default function AboutPage() {
     <>
       <AboutMotion />
 
-      <main className="overflow-hidden">
+      <div className="overflow-hidden">
         <AboutHero />
 
         <WhatIsHultPrize />
@@ -49,7 +49,7 @@ export default function AboutPage() {
         <JourneySection />
 
         <AboutClosing />
-      </main>
+      </div>
     </>
   );
 }

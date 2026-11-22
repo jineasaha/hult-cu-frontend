@@ -24,12 +24,12 @@ export const metadata: Metadata = {
 
 export default function JudgesInvestorsPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white">
       <JudgesInvestorsHero />
 
       <MysteryJudges judges={currentJudges} />
 
       <PeopleSection people={people} />
-    </main>
+    </div>
   );
 }

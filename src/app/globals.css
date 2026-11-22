@@ -62,7 +62,7 @@
   ───────────────────────────── */
 
   --blue: #2563eb;
-  
+
   --blue-soft: #b9ddec;
   --blue-pale: #eaf6fb;
   --blue-wash: #e7f5fb;
@@ -231,18 +231,6 @@ h5,
 h6 {
   font-family: var(--font-manrope), sans-serif;
   letter-spacing: -0.035em;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
 }
 
 ::selection {

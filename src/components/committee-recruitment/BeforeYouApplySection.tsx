@@ -177,25 +177,25 @@ export function BeforeYouApplySection() {
                     </div>
 
                     <h3 className="bg-gradient-to-r from-white via-[#F7D6E3] to-[#EFA0C2] bg-clip-text font-display text-[clamp(2rem,3.5vw,3.25rem)] font-bold leading-none tracking-[-0.045em] text-transparent">
-                      Applications are Open
+                      Applications are closed
                     </h3>
 
                     <p className="mt-3 max-w-xl text-sm leading-6 text-white/80">
-                      Ready to take the next step? Apply now and become part of
-                      the team building the Hult Prize experience on campus.
+                      Committee recruitment has ended. Thank you for your
+                      interest in helping build the Hult Prize experience on
+                      campus.
                     </p>
                   </div>
 
                   {/* APPLY BUTTON */}
 
-                  <a
-                  href="#"
-                  aria-disabled="true"
-                  onClick={(e) => e.preventDefault()}
-                  className="inline-flex h-12 shrink-0 items-center justify-center gap-3 rounded-full border border-gray-300 bg-gray-400 px-8 text-sm font-bold text-white cursor-not-allowed opacity-60 text-[#FFFF]"
-                >
-                  Applications closed
-                </a>
+                  <button
+                    type="button"
+                    disabled
+                    className="inline-flex h-12 shrink-0 items-center justify-center gap-3 rounded-full border border-gray-300 bg-gray-400 px-8 text-sm font-bold text-white cursor-not-allowed opacity-60 text-[#FFFF]"
+                  >
+                    Applications closed
+                  </button>
                 </div>
               </div>
             </Reveal>
