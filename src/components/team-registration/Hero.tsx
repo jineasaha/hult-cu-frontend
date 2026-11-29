@@ -739,7 +739,7 @@ export function Hero() {
           {/* Heading */}
 
           <Reveal>
-            <h1 className="max-w-[690px] py-2 font-display text-[clamp(2.5rem,10.5vw,5.7rem)] font-bold leading-[0.98] tracking-[-0.055em] sm:py-5 sm:text-[clamp(3.25rem,7vw,5.7rem)] sm:tracking-[-0.065em]">
+            <h1 className="max-w-[690px] mt-22 py-2 font-display text-[clamp(2.5rem,10.5vw,5.7rem)] font-bold leading-[0.98] tracking-[-0.055em] sm:py-5 sm:text-[clamp(3.1rem,7vw,5.6rem)] sm:tracking-[-0.065em]">
               <span className="block text-white">
                 Hult Prize Team Registration
               </span>
