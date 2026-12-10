@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight, X } from "lucide-react";
+import { competitionSchedule } from "@/data/competition-schedule";
 
 const ANNOUNCEMENT_SESSION_KEY = "hult-cu-team-registration-announcement";
 
@@ -17,9 +18,9 @@ interface AnnouncementModalProps {
 }
 
 export function AnnouncementModal({
-  title = "Team registration opens soon.",
-  description = "Team registration is tentatively scheduled to begin in the first week of December. Start building your team and refining your project ideas in the meantime.",
-  primaryLabel = "Team registration guide",
+  title = "Team registration is now open!",
+  description = "Team registration for Hult Prize OnCampus 2026–27 at the University of Calcutta has started. Build your team, read the rules and register your venture.",
+  primaryLabel = "Register your teams now",
   secondaryLabel = "About Hult Prize",
   primaryHref = "/team-registration",
   secondaryHref = "/about",
@@ -118,16 +119,18 @@ export function AnnouncementModal({
           id="announcement-registration-note"
           className="mt-4 font-body text-base leading-7 text-gray-dark"
         >
-          All teams must register exclusively through the{" "}
+          Last date of form submission:{" "}
           <strong className="font-bold text-charcoal">
-            official Hult Prize website
+            <time dateTime={competitionSchedule.registrationDeadline.dateTime}>
+              {competitionSchedule.registrationDeadline.label}
+            </time>
           </strong>
-          . We’ll share the registration link, instructions and further updates
-          once the portal goes live.
+          . Visit the Team Registration page to review eligibility requirements,
+          competition rules and the registration form.
         </p>
 
         <p className="mt-5 font-body text-sm font-semibold text-hult-pink-dark">
-          Start preparing. Stay tuned.
+          Your team. Your idea. Your impact.
           <span className="mt-1 block font-normal text-gray">
             Team Hult Prize
           </span>

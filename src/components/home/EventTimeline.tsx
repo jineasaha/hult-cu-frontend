@@ -4,10 +4,23 @@ import { useEffect, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
+import {
+  competitionSchedule,
+  type CompetitionDate,
+} from "@/data/competition-schedule";
 
 const TIMELINE_COLOR = "#BF2A7D";
 
-type PhaseStatus = "active" | "closed" | "tba";
+type PhaseStatus = "active" | "closed" | "upcoming" | "tba";
+
+type Phase = {
+  number: string;
+  title: string;
+  status: PhaseStatus;
+  description: string;
+  scheduledDate?: CompetitionDate;
+  deadline?: CompetitionDate;
+};
 
 /*
 |--------------------------------------------------------------------------
@@ -17,43 +30,47 @@ type PhaseStatus = "active" | "closed" | "tba";
 | status:
 | "active" -> Currently happening / applications open
 | "closed" -> Completed
+| "upcoming" -> Scheduled for a future date
 | "tba"    -> To be announced
 |
 */
 
-const phases = [
+const phases: Phase[] = [
   {
     number: "01",
     title: "Core Committee Recruitment",
-    status: "closed" as PhaseStatus,
+    status: "closed",
     description:
       "Building the operational backbone of the movement. We select dedicated student leaders across logistics, marketing, sponsorship, and participant engagement to organize and drive the campus edition seamlessly.",
   },
   {
     number: "02",
     title: "Team Formation & Registration",
-    status: "tba" as PhaseStatus,
+    status: "active",
+    deadline: competitionSchedule.registrationDeadline,
     description:
       "Students assemble visionary co-founders and register their impact-driven startups. This stage focuses on bringing together complementary skill sets to address the annual Hult Prize challenge with innovative business models.",
   },
   {
     number: "03",
     title: "Capacity Building Masterclasses",
-    status: "tba" as PhaseStatus,
+    status: "upcoming",
+    scheduledDate: competitionSchedule.masterclasses,
     description:
       "Registered teams undergo intensive training sessions led by industry experts, entrepreneurs, and academic mentors. These workshops refine problem statements, sharpen business viability, and polish pitch delivery ahead of the competition.",
   },
   {
     number: "04",
     title: "Final Event — On-Campus Pitch Competition",
-    status: "tba" as PhaseStatus,
+    status: "upcoming",
+    scheduledDate: competitionSchedule.pitchCompetition,
     description:
       "Shortlisted teams present their social enterprises to an esteemed panel of judges. The winning team earns the prestigious title of On-Campus Champion and secures direct progression to the next stage of the global journey.",
   },
   {
     number: "05",
     title: "Regional & Global Steering",
-    status: "tba" as PhaseStatus,
+    status: "tba",
     description:
       "Campus victors represent the institution on the international stage, advancing through Regional Summits and the Accelerator program — competing for $1M in seed capital at the Hult Prize Global Finals.",
   },
@@ -77,6 +94,10 @@ const STATUS_CONFIG: Record<
   tba: {
     label: "To Be Announced",
     shortLabel: "TBA",
+  },
+  upcoming: {
+    label: "Upcoming",
+    shortLabel: "Upcoming",
   },
 };
 
@@ -432,6 +453,32 @@ function TimelineContent({
       <h3 className="mt-1.5 font-display text-[22px] font-extrabold leading-[1.12] tracking-[-0.035em] text-[#0F0F0F] sm:text-[25px]">
         {phase.title}
       </h3>
+
+      {phase.scheduledDate && (
+        <p className="mt-3 font-sans text-sm font-bold text-navy">
+          <time dateTime={phase.scheduledDate.dateTime}>
+            {phase.scheduledDate.label}
+          </time>
+        </p>
+      )}
+
+      {phase.deadline && (
+        <div
+          className={`mt-3 flex ${isRight ? "justify-end" : "justify-start"}`}
+        >
+          <p className="inline-flex max-w-full flex-col gap-1 rounded-xl border border-hult-pink/20 bg-hult-pink-pale/60 px-3 py-2 text-left font-sans leading-5 text-hult-pink-dark">
+            <span className="text-xs font-semibold">
+              Last date of form submission:
+            </span>
+            <time
+              className="text-sm font-bold"
+              dateTime={phase.deadline.dateTime}
+            >
+              {phase.deadline.label}
+            </time>
+          </p>
+        </div>
+      )}
 
       <span
         className={`mt-2.5 block h-[2px] w-8 ${isRight ? "ml-auto" : ""}`}

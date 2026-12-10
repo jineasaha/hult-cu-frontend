@@ -7,6 +7,8 @@ import { ArrowUpRight, Award, Download, ShieldCheck, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { Reveal } from "@/components/ui/Reveal";
+import { competitionSchedule } from "@/data/competition-schedule";
 
 // Table II, point 6 of the organiser-supplied MAR requirement table.
 const marPoints = [
@@ -52,113 +54,132 @@ export function RegisterYourTeams() {
       className="scroll-mt-32 bg-linear-to-b from-white to-maroon-pale/50 py-14 sm:py-20"
     >
       <Container>
-        <div className="mx-auto grid max-w-6xl overflow-hidden rounded-[32px] border border-maroon/10 bg-white shadow-[0_24px_80px_rgba(122,31,61,0.10)] lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="relative isolate flex flex-col overflow-hidden bg-linear-to-br from-[#351020] via-maroon to-[#a32c69] p-7 text-white sm:p-10 lg:p-12">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-36 -right-36 -z-10 size-96 rounded-full border-[45px] border-white/5"
-            />
-            <div className="w-fit rounded-2xl bg-white px-4 py-2 shadow-lg">
-              <Image
-                src="/images/logos/hult-logo.png"
-                alt="Hult Prize and United Nations Office for Partnerships"
-                width={707}
-                height={353}
-                className="h-auto w-48"
-              />
-            </div>
-            <p className="mt-10 font-body text-xs font-bold uppercase tracking-[0.2em] text-hult-pink-light">
-              University of Calcutta · 2026–27
-            </p>
-            <h2 className="mt-4 max-w-sm text-balance font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
-              Register
-              <br />
-              your teams<span className="text-hult-pink-light">.</span>
-            </h2>
-            <p className="mt-5 max-w-sm font-body text-base leading-7 text-white/80">
-              Big ideas start with a team. Take yours from campus to impact.
-            </p>
-            <div className="mt-9 flex items-center gap-3 border-t border-white/20 pt-5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-white/75 lg:mt-auto lg:pt-6">
-              <span
+        <Reveal className="mx-auto max-w-6xl">
+          <div className="grid overflow-hidden rounded-[32px] border border-maroon/10 bg-white shadow-[0_24px_80px_rgba(122,31,61,0.10)] lg:grid-cols-[0.85fr_1.15fr]">
+            <div className="relative isolate flex flex-col overflow-hidden bg-linear-to-br from-[#351020] via-maroon to-[#a32c69] p-7 text-white sm:p-10 lg:p-12">
+              <div
                 aria-hidden="true"
-                className="h-px w-8 bg-hult-pink-light"
+                className="pointer-events-none absolute -bottom-36 -right-36 -z-10 size-96 rounded-full border-[45px] border-white/5"
               />
-              Hult Prize OnCampus
-            </div>
-          </div>
-
-          <div className="p-7 sm:p-10 lg:p-12">
-            <div className="flex items-center gap-2 text-hult-pink-dark">
-              <ShieldCheck className="size-5" aria-hidden="true" />
-              <p className="font-body text-xs font-bold uppercase tracking-[0.16em]">
-                Before you register
-              </p>
-            </div>
-            <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">
-              Read the rules. Build your team.
-            </h3>
-            <p className="mt-5 border-l-2 border-hult-pink pl-5 font-body text-base leading-7 text-navy">
-              <strong className="font-bold">
-                All participants must read all the rules in detail before
-                registering and ensure their team meets every required
-                eligibility and participation criterion.
-              </strong>
-            </p>
-            <p className="mt-5 font-body text-sm leading-6 text-gray-dark">
-              Ready to get started? Submit your team’s details through the
-              Google Form.
-            </p>
-
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button
-                href="https://forms.gle/ucebvgJPFTgdE3JGA"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-13 gap-2 bg-maroon px-6 text-center text-white shadow-lg shadow-maroon/20 hover:bg-hult-pink-dark"
-              >
-                Register your team
-                <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-                <span className="sr-only"> (opens in a new tab)</span>
-              </Button>
-              <Button
-                href="/brochure/official-brochure.pdf"
-                download
-                variant="outline"
-                className="min-h-13 gap-2 border-maroon/25 px-5 text-center text-maroon hover:bg-maroon-pale"
-              >
-                <Download className="size-4 shrink-0" aria-hidden="true" />
-                Event Brochure
-              </Button>
-            </div>
-
-            <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-navy/10 bg-blue-pale/60 p-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-3">
-                <Award
-                  className="size-7 shrink-0 text-navy"
-                  aria-hidden="true"
+              <div className="w-fit rounded-2xl bg-white px-4 py-2 shadow-lg">
+                <Image
+                  src="/images/logos/hult-logo.png"
+                  alt="Hult Prize and United Nations Office for Partnerships"
+                  width={707}
+                  height={353}
+                  className="h-auto w-48"
                 />
-                <div>
-                  <p className="font-body text-sm font-bold text-navy">
-                    Know your MAR points
-                  </p>
-                  <p className="mt-1 font-body text-xs leading-5 text-gray-dark">
-                    View participation awards and course caps.
-                  </p>
-                </div>
               </div>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={openMarPoints}
-                aria-haspopup="dialog"
-                aria-controls="mar-points-dialog"
-                className="min-h-11 shrink-0 gap-2 border-navy bg-navy px-4 text-xs text-white hover:border-maroon hover:bg-maroon"
-              >
-                VIEW MAR POINTS
-              </Button>
+              <p className="mt-10 font-body text-xs font-bold uppercase tracking-[0.2em] text-hult-pink-light">
+                University of Calcutta · 2026–27
+              </p>
+              <h2 className="mt-4 max-w-sm text-balance font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
+                Register
+                <br />
+                your teams<span className="text-hult-pink-light">.</span>
+              </h2>
+              <p className="mt-5 max-w-sm font-body text-base leading-7 text-white/80">
+                Big ideas start with a team. Take yours from campus to impact.
+              </p>
+              <div className="mt-9 flex items-center gap-3 border-t border-white/20 pt-5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-white/75 lg:mt-auto lg:pt-6">
+                <span
+                  aria-hidden="true"
+                  className="h-px w-8 bg-hult-pink-light"
+                />
+                Hult Prize OnCampus
+              </div>
+            </div>
+
+            <div className="p-7 sm:p-10 lg:p-12">
+              <div className="flex items-center gap-2 text-hult-pink-dark">
+                <ShieldCheck className="size-5" aria-hidden="true" />
+                <p className="font-body text-xs font-bold uppercase tracking-[0.16em]">
+                  Before you register
+                </p>
+              </div>
+              <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-navy sm:text-3xl">
+                Read the rules. Build your team.
+              </h3>
+              <p className="mt-5 border-l-2 border-hult-pink pl-5 font-body text-base leading-7 text-navy">
+                <strong className="font-bold">
+                  All participants must read all the rules in detail before
+                  registering and ensure their team meets every required
+                  eligibility and participation criterion.
+                </strong>
+              </p>
+              <p className="mt-5 font-body text-sm leading-6 text-gray-dark">
+                Ready to get started? Submit your team’s details through the
+                Google Form.
+              </p>
+
+              <div className="mt-5 flex">
+                <p className="inline-flex max-w-full flex-col gap-1 rounded-xl border border-hult-pink/20 bg-hult-pink-pale/60 px-4 py-3 font-body leading-5 text-hult-pink-dark">
+                  <span className="text-xs font-semibold">
+                    Last date of form submission:
+                  </span>
+                  <time
+                    className="text-sm font-bold"
+                    dateTime={competitionSchedule.registrationDeadline.dateTime}
+                  >
+                    {competitionSchedule.registrationDeadline.label}
+                  </time>
+                </p>
+              </div>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Button
+                  href="https://forms.gle/ucebvgJPFTgdE3JGA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-13 gap-2 bg-maroon px-6 text-center text-white shadow-lg shadow-maroon/20 hover:bg-hult-pink-dark"
+                >
+                  Register your team
+                  <ArrowUpRight
+                    className="size-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </Button>
+                <Button
+                  href="/brochure/official-brochure.pdf"
+                  download
+                  variant="outline"
+                  className="min-h-13 gap-2 border-maroon/25 px-5 text-center text-maroon hover:bg-maroon-pale"
+                >
+                  <Download className="size-4 shrink-0" aria-hidden="true" />
+                  Event Brochure
+                </Button>
+              </div>
+
+              <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-navy/10 bg-blue-pale/60 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3">
+                  <Award
+                    className="size-7 shrink-0 text-navy"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-body text-sm font-bold text-navy">
+                      Know your MAR points
+                    </p>
+                    <p className="mt-1 font-body text-xs leading-5 text-gray-dark">
+                      View participation awards and course caps.
+                    </p>
+                  </div>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={openMarPoints}
+                  aria-haspopup="dialog"
+                  aria-controls="mar-points-dialog"
+                  className="min-h-11 shrink-0 gap-2 border-navy bg-navy px-4 text-xs text-white hover:border-maroon hover:bg-maroon"
+                >
+                  VIEW MAR POINTS
+                </Button>
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </Container>
 
       <dialog

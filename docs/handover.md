@@ -2,6 +2,15 @@
 
 Last updated: **2026-12-10**. Initial source baseline: `e4dd22c` (`Improve SEO, add favicon and structured data`). See the latest dated update below for current changes and verification limits. This describes inspected source and local checks, not independently verified production behavior.
 
+## Current release snapshot (2026-12-10)
+
+- Team Registration includes the Google Form, rules reminder, brochure download, compact two-line deadline notice (22 December 2026), reveal animation and MAR modal containing the supplied point 6 awards/caps. Homepage and registration hero calls to action guide users to this flow.
+- Phase 2 is active; Phase 3 is upcoming on 30 January 2027 and Phase 4 on 31 January 2027. `src/data/competition-schedule.ts` keeps dates consistent across timeline, announcements, opening notice and registration. Status changes remain manual.
+- The first-session notice announces registration opening and links to `/team-registration`. Latest Updates replaces committee selection with registration and both January events.
+- The co-organizer section sits before Technical Sponsors. Final approved direction: light blush/white/blue gradient, asymmetric heading and joined white logo panel for IIC-CU and IEEE IMS Society, using `/images/organizers/` assets. This supersedes earlier dark-background/card-layout notes.
+- Navbar LinkedIn is commented out for desktop and mobile, preserving its code. Footer LinkedIn remains available.
+- Pre-commit review covered all staged/unstaged/untracked project changes and the earlier local registration commit `7251876`. TypeScript, Prettier checks for all changed source/docs and `git diff --check` passed. Browser verification from this chat is recorded below, including final light-palette review. Lint remains blocked by installed TypeScript 7 incompatibility; the production build remains blocked fetching Google Fonts. No new automated test code or dependencies were introduced.
+
 ## Start here
 
 This is the University of Calcutta Hult Prize OnCampus **2026–27** public website. It is a content-focused Next.js frontend: routes compose sections; content comes from local arrays and JSX. Use this document to find the relevant files without rereading the entire repository. Read affected source before editing, and treat newer source and current user instructions as authoritative.
@@ -110,6 +119,7 @@ Sections render in this order, from `src/components/home/`:
 | -------------------------- | ---------------------------------------------------------------------------------- |
 | `Hero.tsx`                 | Cohort identity, brochure, green pulsing team-registration link, introduction link |
 | `UpcomingEventsTicker.tsx` | Announcements, controls, expandable all-announcements view; `#announcements`       |
+| `CoOrganizers.tsx`         | IIC-CU and IEEE IMS Society logo panels; `#co-organizers`                          |
 | `TechnicalSponsors.tsx`    | Five IEEE sponsor logos; `#technical-sponsors`                                     |
 | `AboutHultPrize.tsx`       | Competition introduction; `#about`                                                 |
 | `EventTimeline.tsx`        | Five event phases and progress state; `#timeline`                                  |
@@ -119,17 +129,17 @@ Sections render in this order, from `src/components/home/`:
 | `PartnerWithUs.tsx`        | Sponsorship CTA and contact link; `#partner`                                       |
 | `ContactSection.tsx`       | Grouped contacts and copy feedback; `#contact`                                     |
 
-The current announcement is **Committee Selection Announced**, with `/docs/Final_Committee_List.pdf`. Its fallback destination is `/#student-committee`, which exists; the normal featured action opens the PDF.
+Current announcements: **Team Registration Is Now Open** (featured, links to `/team-registration`, deadline 22 December 2026), **Upcoming: Capacity Building Masterclasses** (30 January 2027), and **Upcoming: On-Campus Pitch Competition** (31 January 2027). Event announcements link to `/#timeline`. The committee-selection announcement has been removed; its PDF remains available for existing uses.
 
-`EventTimeline` accepts `active`, `closed`, and `tba` statuses. Progress chooses the first active phase, otherwise the last closed phase. It switches layout using a 1024px window-width check. Current phases:
+`EventTimeline` accepts `active`, `closed`, `upcoming`, and `tba` statuses. Progress chooses the first active phase, otherwise the last closed phase. It switches layout using a 1024px window-width check. Current phases:
 
 1. Core Committee Recruitment — closed.
-2. Team Formation & Registration — TBA.
-3. Capacity Building Masterclasses — TBA.
-4. Final Event / On-Campus Pitch Competition — TBA.
+2. Team Formation & Registration — active; last date of form submission: 22 December 2026.
+3. Capacity Building Masterclasses — upcoming, 30 January 2027.
+4. Final Event / On-Campus Pitch Competition — upcoming, 31 January 2027.
 5. Regional & Global Steering — TBA.
 
-No dates or automatic status transitions are driven by an API or clock.
+Published dates are shared in `src/data/competition-schedule.ts` and rendered with semantic `<time>` elements in the timeline, registration section and opening notice. Status transitions remain manual; no API or clock automatically changes phases or closes the external form.
 
 ### About: `src/app/about/page.tsx`
 
@@ -170,7 +180,7 @@ Types in `src/types/university-network.ts`: `Campus { name; commonlyKnownAs? }` 
 
 Retained sections: `HeroSection`, `WhyJoinSection`, `WhoAreWeLookingForSection`, `CommitteeRolesSection`, `WhatWillYouDoSection`, `ImportantDetailsSection`, `BeforeYouApplySection`, `ContactSection`.
 
-Navbar recruitment navigation is commented out and the route is omitted from the sitemap. The active announcement is about upcoming team registration, not committee recruitment. **The footer now links to available public pages and does not link to the disabled route.** Reopening recruitment needs organizer authorization and review of the flag, navigation/footer, metadata, timeline, announcements, brochures, and real application destination. `BeforeYouApplySection` renders a disabled Applications closed button; the retained hero links to the final committee PDF.
+Navbar recruitment navigation is commented out and the route is omitted from the sitemap. The active announcement says team registration is now open, with the 22 December 2026 deadline. **The footer now links to available public pages and does not link to the disabled route.** Reopening recruitment needs organizer authorization and review of the flag, navigation/footer, metadata, timeline, announcements, brochures, and real application destination. `BeforeYouApplySection` renders a disabled Applications closed button; the retained hero links to the final committee PDF.
 
 ### Other routes
 
@@ -251,7 +261,7 @@ No deployment workflow, vercel.json, Docker configuration, or hosting credential
 
 These are source observations, not fixes authorized by this documentation task.
 
-1. **Registration uses an external Google Form.** The website does not process submissions. Sponsorship uses the contact section; committee applications are closed and disabled. The older announcement still says registration opens soon and references the official Hult Prize website; confirm updated announcement wording with organisers separately.
+1. **Registration uses an external Google Form.** The website does not process submissions. Sponsorship uses the contact section; committee applications are closed and disabled. The opening notice now states that registration is open, shows the submission deadline and links to the Team Registration page.
 2. **Recruitment stays disabled.** Public footer navigation excludes this route; do not remove its feature gate incidentally.
 3. **Announcement fallback fixed.** The fallback now targets the existing student committee section; the PDF action is unchanged.
 4. **Gallery timer differs from its comment.** PreviousCohorts schedules one timeout from an effect with an empty dependency array. Automatic advancement does not schedule the next timeout; manual controls reset it. Review this if asked to fix continuous autoplay. Initial index is 4, so shrinking below five images also needs an index change.
@@ -322,5 +332,37 @@ Validation on 2026-12-10: `npx tsc --noEmit` passed after runtime edits. `npm ru
 - Replaced the original plain registration card with a responsive split layout: a maroon gradient panel using the existing `/images/logos/hult-logo.png`, a white rules/actions panel, and a separate MAR information row. The bold eligibility reminder and external Google Form destination are preserved.
 - Moved the downloadable Event Brochure link from the registration hero into the registration actions. The hero registration link inherits the former brochure button's pink gradient, hover shine, shadow and rounded design, with a downward arrow and the same `#register-your-teams` destination.
 - The homepage registration button now uses a light-green gradient with dark text, an inset highlight, soft glow, pulsing outline and periodic shine. Motion honours reduced-motion preferences; no custom CSS or dependencies were added.
-- Browser review succeeded in the in-app browser at desktop 1440px, tablet 768px and mobile 390px widths. Inspected the split/stacked section, homepage button, registration hero and mobile MAR table. Verified the homepage destination, hero anchor (landing below the fixed header with smooth scroll enabled), single relocated brochure link, modal open/close, Escape focus restoration to VIEW MAR POINTS and body-scroll restoration. No horizontal overflow appeared in the measured mobile/tablet layouts. This supersedes the earlier browser-review blocker. The existing older registration-opens-soon announcement remains a separate content inconsistency noted above.
+- Browser review succeeded in the in-app browser at desktop 1440px, tablet 768px and mobile 390px widths. Inspected the split/stacked section, homepage button, registration hero and mobile MAR table. Verified the homepage destination, hero anchor (landing below the fixed header with smooth scroll enabled), single relocated brochure link, modal open/close, Escape focus restoration to VIEW MAR POINTS and body-scroll restoration. No horizontal overflow appeared in the measured mobile/tablet layouts. This supersedes the earlier browser-review blocker. The older registration-opens-soon wording was subsequently replaced in the schedule update below.
 - TypeScript passed after these edits; Prettier formatting and `git diff --check` passed. Re-ran lint: blocked before source analysis by installed TypeScript 7 incompatibility. Re-ran production build: blocked fetching DM Sans and Manrope from Google Fonts. No test code was added or modified.
+
+## Registration opening and published schedule (2026-12-10)
+
+- Phase 2 is active; the timeline's existing progress calculation advances to its node. Phases 3 and 4 use the new Upcoming display label and show 30 January 2027 and 31 January 2027 respectively. Phase 1 remains closed and Phase 5 remains TBA. The phase layout and progress algorithm are unchanged.
+- Added `src/data/competition-schedule.ts` as the shared date source for the timeline, latest announcements, first-visit notice and registration section. The last date of form submission is 22 December 2026, visibly highlighted in both the Phase 2 timeline entry and the registration actions panel. No cutoff time was supplied or invented.
+- `AnnouncementModal.tsx` now announces registration opening and includes the deadline. Its primary button says Register your teams now and links to `/team-registration`. Existing once-per-session storage, dismissal, scroll restoration and secondary About action are preserved; users who have already seen the notice in their current tab session will not see it again until a fresh session.
+- `UpcomingEventsTicker.tsx` now contains three updates: registration opening, the masterclasses and the pitch competition. The committee-selection update is removed. Optional `actionLabel` lets registration say Register your team and event updates say View timeline in both compact and expanded views. Existing rotation and controls are preserved; rotation naturally runs now that the list has multiple entries.
+- Browser review at desktop and mobile widths confirmed the updated notice and registration destination, highlighted deadline in the registration section, active Phase 2, upcoming Phases 3/4 and dates, all three expanded announcements, event links to the timeline, and no repeat notice after reload in the same session. TypeScript, Prettier formatting and diff whitespace checks passed. No automated test code was added or modified, and no existing test files were found in this checkout.
+
+Final check results for this update: `npm run lint` failed before source analysis because typescript-eslint rejects installed TypeScript 7. `npm run build` failed fetching DM Sans and Manrope from Google Fonts. These reproduce the existing environment limitations; no dependencies or font configuration were changed.
+
+## Deadline layout, reveal and co-organizers (2026-12-10)
+
+- Timeline and registration deadline notices now fit their text with `w-fit max-w-full`. The timeline notice retains right alignment on alternating desktop entries; dates use inline-block `<time>` elements to stay together when mobile labels wrap.
+- The registration panel now uses the existing `Reveal` component, including its once-in-view fade/slide and reduced-motion handling. The MAR dialog stays outside the animated wrapper; existing modal and form behavior are preserved.
+- Commented out only the LinkedIn entry in Navbar's shared `SOCIAL_LINKS` array. Its URL, entry and icon code remain available for restoration. This hides the navbar link on desktop and mobile; the footer link remains unchanged.
+- Added `src/components/home/CoOrganizers.tsx` between UpcomingEventsTicker and TechnicalSponsors on the homepage. `#co-organizers` shows IIC-CU and IEEE IMS Society in two white logo panels with maroon/navy accents, organisation names, descriptions and staggered reveals. Panels stack on mobile and share two columns from the md breakpoint. The actual asset directory is plural: `/images/organizers/iic-logo.png` and `/images/organizers/IEEE-IMS.png`. The user-supplied files were reused without editing. Technical sponsors are unchanged.
+- Browser review confirmed desktop and mobile co-organizer layouts, both loaded logos, section order, navbar LinkedIn absence including the open mobile menu, registration reveal reaching its visible state, and MAR modal open/close. Desktop measurements confirmed the deadline boxes are narrower than their containers and the timeline notice remains right aligned. The mobile registration layout had no horizontal overflow. A tablet screenshot attempt failed, so no completed tablet visual review is claimed for this update.
+- `npx tsc --noEmit`, Prettier formatting and `git diff --check` passed. No test code or dependencies were added. Lint and production build were not repeated for this styling update; their preceding TypeScript 7 and Google Fonts failures are documented above.
+
+## Co-organizer redesign and compact deadline follow-up (2026-12-10)
+
+- Replaced the separate white co-organizer cards with a deep-maroon section, pink heading, subtle background rings and a single framed white logo panel joining IIC-CU and IEEE IMS Society. The section remains before TechnicalSponsors; logos and organisation names are unchanged. Desktop uses an asymmetric heading/panel layout; tablet and mobile stack the composition, with logo columns from sm and stacked logos below sm. Existing Reveal components and reduced-motion handling are retained.
+- The previous `w-fit` deadline approach was reported as still full-width in the user's browser. Replaced it in both registration and timeline with a flex wrapper and a compact two-line notice: label above, date below. This no longer depends on `w-fit`. Timeline uses justify-end for right-aligned entries. Published deadline text/date and registration behavior are unchanged.
+- Browser review visually confirmed the new co-organizer layout at desktop and mobile widths and both loaded logos. Rendered DOM measurements confirmed registration notice width approximately 204px inside a 565px desktop container and a 292px mobile container, with no mobile horizontal overflow. Timeline notice measured approximately 186px inside 410px at desktop. Later screenshot capture failed, so final deadline verification uses rendered element dimensions rather than a new deadline screenshot. Temporary viewport overrides were reset.
+- TypeScript passed; changed source and handover were formatted with Prettier. No test code, dependencies or global CSS were added. Existing lint/build environment blockers documented above were not rerun for this styling-only follow-up.
+
+## Co-organizer light palette adjustment (2026-12-10)
+
+At the user's request, the co-organizer section now uses a light blush-to-white-to-blue gradient with subtle pink lighting and pale decorative rings. Text is navy/maroon with readable gray supporting copy; the joined logo panel uses a light translucent frame and softer shadow. The asymmetric layout, logos, spacing, responsive behavior and reveals are unchanged. This supersedes the dark palette described above.
+
+Final light-palette follow-up validation: the running co-organizer section was visually reviewed in the browser with the approved light gradient and unchanged layout. Formatting and whitespace checks passed. The latest pre-commit TypeScript and formatting checks also passed.

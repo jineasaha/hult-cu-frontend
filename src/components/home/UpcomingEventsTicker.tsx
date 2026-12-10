@@ -9,11 +9,13 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { competitionSchedule } from "@/data/competition-schedule";
 
 type Announcement = {
   title: string;
   description: string;
   href: string;
+  actionLabel?: string;
   brochureHref?: string;
   featured?: boolean;
   closed?: boolean;
@@ -23,12 +25,23 @@ const MAROON = "#7A1F3D";
 
 const announcements: Announcement[] = [
   {
-    title: "Committee Selection Announced",
-    description:
-      "The final selected committee list for Hult Prize OnCampus 2026–27, University of Calcutta, is now available.",
-    href: "/#student-committee",
-    brochureHref: "/docs/Final_Committee_List.pdf",
+    title: "Team Registration Is Now Open",
+    description: `Phase 2 is active. Build your team and register for Hult Prize OnCampus 2026–27 at the University of Calcutta. Last date of form submission: ${competitionSchedule.registrationDeadline.label}.`,
+    href: "/team-registration",
+    actionLabel: "Register your team",
     featured: true,
+  },
+  {
+    title: "Upcoming: Capacity Building Masterclasses",
+    description: `Phase 3 takes place on ${competitionSchedule.masterclasses.label}. Registered teams will prepare their ventures and pitches with guidance from experts and mentors.`,
+    href: "/#timeline",
+    actionLabel: "View timeline",
+  },
+  {
+    title: "Upcoming: On-Campus Pitch Competition",
+    description: `Phase 4 takes place on ${competitionSchedule.pitchCompetition.label}. Shortlisted teams will present their social enterprises to the judges.`,
+    href: "/#timeline",
+    actionLabel: "View timeline",
   },
 ];
 
@@ -216,7 +229,7 @@ export default function UpcomingEventsTicker() {
                         : "border border-white/25 bg-white/[0.04] hover:border-white/50 hover:bg-white/[0.08]"
                     }`}
                   >
-                    View Final Committee List
+                    {announcement.actionLabel ?? "View Update"}
                     <ExternalLink className="h-4 w-4 text-white transition-transform duration-300 group-hover:translate-x-0.5" />
                   </a>
                 ) : (
@@ -228,7 +241,7 @@ export default function UpcomingEventsTicker() {
                       color: "#FFFFFF",
                     }}
                   >
-                    Learn More
+                    {announcement.actionLabel ?? "Learn More"}
                     <span className="text-base transition-transform duration-300 group-hover:translate-x-1">
                       →
                     </span>
@@ -359,7 +372,7 @@ export default function UpcomingEventsTicker() {
                               : "border border-white/20 hover:border-hult-pink/40 hover:bg-hult-pink/[0.08] hover:!text-hult-pink-light"
                           }`}
                         >
-                          View Final Committee List
+                          {item.actionLabel ?? "View Update"}
                           <ExternalLink className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                         </a>
                       ) : (
@@ -371,7 +384,7 @@ export default function UpcomingEventsTicker() {
                             color: "#FFFFFF",
                           }}
                         >
-                          View Update
+                          {item.actionLabel ?? "View Update"}
                           <span className="text-base transition-transform duration-300 group-hover:translate-x-1">
                             →
                           </span>

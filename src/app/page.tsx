@@ -4,6 +4,7 @@ import { EventTimeline } from "@/components/home/EventTimeline";
 import { PreviousCohorts } from "@/components/home/PreviousCohorts";
 import UpcomingEventsTicker from "@/components/home/UpcomingEventsTicker";
 import { TechnicalSponsors } from "@/components/home/TechnicalSponsors";
+import { CoOrganizers } from "@/components/home/CoOrganizers";
 import { PartnerWithUs } from "@/components/home/PartnerWithUs";
 import { ContactSection } from "@/components/home/ContactSection";
 import { FacultySection } from "@/components/home/FacultySection";
@@ -15,6 +16,8 @@ export default function HomePage() {
       <Hero />
 
       <UpcomingEventsTicker />
+
+      <CoOrganizers />
 
       <TechnicalSponsors />
 

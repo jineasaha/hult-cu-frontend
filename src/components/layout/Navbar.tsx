@@ -69,10 +69,10 @@ const SOCIAL_LINKS = [
     label: "Instagram",
     href: "https://www.instagram.com/hultprizecaluniv?igsi=aGw3Y2JueG01ZXgw",
   },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/company/hult-prize-university-of-calcutta/",
-  },
+  // {
+  //   label: "LinkedIn",
+  //   href: "https://www.linkedin.com/company/hult-prize-university-of-calcutta/",
+  // },
 ] as const;
 
 export function Navbar() {
