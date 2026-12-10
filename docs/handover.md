@@ -4,7 +4,7 @@ Last updated: **2026-12-10**. Initial source baseline: `e4dd22c` (`Improve SEO, 
 
 ## Current release snapshot (2026-12-10)
 
-- Team Registration includes the Google Form, rules reminder, brochure download, compact two-line deadline notice (22 December 2026), reveal animation and MAR modal containing the supplied point 6 awards/caps. Homepage and registration hero calls to action guide users to this flow.
+- Team Registration includes the Google Form, rules reminder, brochure download, compact two-line deadline notice (22 December 2026), reveal animation and MAR modal containing the supplied point 6 awards/caps. A prominent ₹300 per team fee is the main focus of the left branding panel; payment details are provided inside the Google Form. Homepage and registration hero calls to action guide users to this flow.
 - Phase 2 is active; Phase 3 is upcoming on 30 January 2027 and Phase 4 on 31 January 2027. `src/data/competition-schedule.ts` keeps dates consistent across timeline, announcements, opening notice and registration. Status changes remain manual.
 - The first-session notice announces registration opening and links to `/team-registration`. Latest Updates replaces committee selection with registration and both January events.
 - The co-organizer section sits before Technical Sponsors. Final approved direction: light blush/white/blue gradient, asymmetric heading and joined white logo panel for IIC-CU and IEEE IMS Society, using `/images/organizers/` assets. This supersedes earlier dark-background/card-layout notes.
@@ -366,3 +366,11 @@ Final check results for this update: `npm run lint` failed before source analysi
 At the user's request, the co-organizer section now uses a light blush-to-white-to-blue gradient with subtle pink lighting and pale decorative rings. Text is navy/maroon with readable gray supporting copy; the joined logo panel uses a light translucent frame and softer shadow. The asymmetric layout, logos, spacing, responsive behavior and reveals are unchanged. This supersedes the dark palette described above.
 
 Final light-palette follow-up validation: the running co-organizer section was visually reviewed in the browser with the approved light gradient and unchanged layout. Formatting and whitespace checks passed. The latest pre-commit TypeScript and formatting checks also passed.
+
+## Registration fee notice (2026-12-10)
+
+`src/components/team-registration/RegisterYourTeams.tsx` now makes **₹300 per team** the main focus of the left maroon branding panel beneath the logos. The registration heading is smaller and the introductory slogan is removed to prioritise the amount. Supporting copy states: Payment is required for team registration. Payment details are provided inside the Google Form.
+
+The right panel retains its original rules heading, bold eligibility reminder, compact deadline, Google Form registration button, brochure download and MAR points action. No payment method, checkout integration or other registration behavior was added. The fee and payment-details location are organiser-supplied information.
+
+Validation: desktop browser visual review confirmed the final left-side placement with 96px amount typography; a 390px rendered-layout check confirmed 72px typography and no horizontal overflow. After the payment note was added, TypeScript (`npx tsc --noEmit`), Prettier checks for both modified files and `git diff --check` all passed. No test code or dependencies were added. Existing lint/build blockers described above were not rerun for this copy/layout change.

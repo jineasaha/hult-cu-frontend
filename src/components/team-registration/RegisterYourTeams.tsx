@@ -70,17 +70,29 @@ export function RegisterYourTeams() {
                   className="h-auto w-48"
                 />
               </div>
-              <p className="mt-10 font-body text-xs font-bold uppercase tracking-[0.2em] text-hult-pink-light">
+              <p className="mt-8 font-body text-xs font-bold uppercase tracking-[0.16em] text-hult-pink-light">
                 University of Calcutta · 2026–27
               </p>
-              <h2 className="mt-4 max-w-sm text-balance font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
-                Register
-                <br />
-                your teams<span className="text-hult-pink-light">.</span>
+              <h2 className="mt-3 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+                Register your teams.
               </h2>
-              <p className="mt-5 max-w-sm font-body text-base leading-7 text-white/80">
-                Big ideas start with a team. Take yours from campus to impact.
-              </p>
+              <div className="mt-8 border-t border-white/20 pt-7">
+                <p className="font-body text-xs font-bold uppercase tracking-[0.18em] text-hult-pink-light">
+                  Registration fee
+                </p>
+                <p className="mt-4">
+                  <strong className="font-display text-7xl font-bold leading-none tracking-[-0.06em] text-white sm:text-8xl">
+                    ₹300
+                  </strong>
+                  <span className="mt-2 block font-body text-lg font-semibold text-white/85">
+                    per team
+                  </span>
+                </p>
+                <p className="mt-5 font-body text-sm font-medium leading-6 text-white/85">
+                  Payment is required for team registration. Payment details are
+                  provided inside the Google Form.
+                </p>
+              </div>
               <div className="mt-9 flex items-center gap-3 border-t border-white/20 pt-5 font-body text-xs font-semibold uppercase tracking-[0.16em] text-white/75 lg:mt-auto lg:pt-6">
                 <span
                   aria-hidden="true"
