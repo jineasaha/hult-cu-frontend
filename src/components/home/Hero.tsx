@@ -228,6 +228,47 @@ export function Hero() {
                 </Button>
 
                 <Button
+                  href="/team-registration"
+                  size="lg"
+                  className="group relative min-h-11 shrink-0 border border-emerald-100/80 bg-linear-to-br from-lime-100 via-emerald-200 to-green-300 px-4 py-2.5 text-sm text-emerald-950 shadow-[0_0_24px_rgba(167,243,208,0.28),inset_0_1px_0_rgba(255,255,255,0.9)] hover:bg-emerald-200 hover:shadow-[0_0_32px_rgba(167,243,208,0.45)] sm:px-5 lg:px-6 lg:py-3 lg:text-base"
+                >
+                  <motion.span
+                    aria-hidden="true"
+                    animate={
+                      shouldReduceMotion
+                        ? undefined
+                        : { scale: [1, 1.08, 1], opacity: [0.9, 0.2, 0.9] }
+                    }
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="pointer-events-none absolute inset-0 rounded-full border-2 border-emerald-100"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 overflow-hidden rounded-full"
+                  >
+                    <motion.span
+                      animate={
+                        shouldReduceMotion
+                          ? undefined
+                          : { x: ["-160%", "400%"] }
+                      }
+                      transition={{
+                        duration: 1.8,
+                        repeat: Infinity,
+                        repeatDelay: 3,
+                        ease: "easeInOut",
+                      }}
+                      className="absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-linear-to-r from-transparent via-white/70 to-transparent motion-reduce:hidden"
+                    />
+                  </span>
+                  <span className="relative">Go to team Registration</span>
+                </Button>
+
+                <Button
                   href="#about"
                   size="lg"
                   variant="outline"

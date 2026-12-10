@@ -8,6 +8,7 @@ import { ShapeAndProtect } from "@/components/team-registration/ShapeAndProtect"
 import { EvaluationAndConduct } from "@/components/team-registration/EvaluationAndConduct";
 import { ParticipationCompliance } from "@/components/team-registration/ParticipationCompliance";
 import { CompetitionUpdatesAgreement } from "@/components/team-registration/CompetitionUpdatesAgreement";
+import { RegisterYourTeams } from "@/components/team-registration/RegisterYourTeams";
 
 export const metadata: Metadata = {
   title: "Hult Prize Team Registration",
@@ -43,6 +44,8 @@ export default function TeamRegistration() {
       <EvaluationAndConduct />
 
       <ParticipationCompliance />
+
+      <RegisterYourTeams />
 
       <CompetitionUpdatesAgreement />
     </>

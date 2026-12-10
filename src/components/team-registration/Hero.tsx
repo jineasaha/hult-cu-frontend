@@ -6,7 +6,7 @@ export function Hero() {
   return (
     <section
       id="about"
-      className="relative isolate h-[100svh] min-h-[100svh] overflow-hidden bg-[#3a1024] text-white"
+      className="relative isolate min-h-[100svh] overflow-hidden bg-[#3a1024] text-white"
     >
       {/* =========================================================
           BASE GRADIENT
@@ -734,7 +734,7 @@ export function Hero() {
           CONTENT
       ========================================================== */}
 
-      <div className="relative z-20 mx-auto flex h-full max-w-[1400px] items-start px-5 pt-[7.5rem] sm:px-8 sm:pt-[8.5rem] lg:items-center lg:px-12 lg:py-20 xl:px-16">
+      <div className="relative z-20 mx-auto flex min-h-[100svh] max-w-[1400px] items-start px-5 pb-12 pt-[7.5rem] sm:px-8 sm:pt-[8.5rem] lg:items-center lg:px-12 lg:py-20 xl:px-16">
         <div className="w-full max-w-[710px]">
           {/* Heading */}
 
@@ -767,15 +767,14 @@ export function Hero() {
           {/* CTA */}
 
           <Reveal delay={0.2}>
-            <div className="mt-6 flex w-full flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
+            <div className="mt-6 flex w-full flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
               <a
-                href="/brochure/official-brochure.pdf"
-                download
+                href="#register-your-teams"
                 className="group relative inline-flex min-h-[52px] w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-gradient-to-br from-[#ffa1f5] via-[#c44499] to-[#73063d] px-7 font-body text-sm font-bold text-white shadow-[0_15px_45px_rgba(230,0,126,0.26)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#c2186b] hover:shadow-[0_20px_55px_rgba(230,0,126,0.38)] focus:outline-none focus:ring-2 focus:ring-[#ffb3d1] focus:ring-offset-2 focus:ring-offset-[#3a1024] sm:w-auto"
               >
                 <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
 
-                <span className="relative">Download Event Brochure</span>
+                <span className="relative">Register your teams now</span>
 
                 <svg
                   className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
@@ -783,7 +782,7 @@ export function Hero() {
                   fill="none"
                 >
                   <path
-                    d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 16h12"
+                    d="M10 3v14m0 0 4-4m-4 4-4-4"
                     stroke="currentColor"
                     strokeWidth="1.5"
                     strokeLinecap="round"

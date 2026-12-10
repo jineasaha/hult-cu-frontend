@@ -1,6 +1,6 @@
 # Hult Prize CU: developer and AI-agent handover
 
-Last reviewed: **2026-11-23**. Source baseline: `e4dd22c` (`Improve SEO, add favicon and structured data`). This describes inspected source and local checks, not independently verified production behavior.
+Last updated: **2026-12-10**. Initial source baseline: `e4dd22c` (`Improve SEO, add favicon and structured data`). See the latest dated update below for current changes and verification limits. This describes inspected source and local checks, not independently verified production behavior.
 
 ## Start here
 
@@ -12,7 +12,7 @@ Read [README.md](../README.md) for setup and [DEV_WORKFLOW.md](DEV_WORKFLOW.md) 
 
 - Inspect affected architecture, preserve business logic, reuse components/utilities, avoid unrelated edits and unnecessary dependencies.
 - Use **UI UX Pro Max** for frontend/UI work when available. Preserve the brand, use Tailwind first, support desktop/tablet/mobile and accessibility, and review the actual running UI before completion. Provide loading, empty, error, and success states where needed.
-- Write appropriate frontend component/interaction tests and regression tests for bug fixes. Backend functionality changes require automated unit/integration coverage, including invalid inputs, authorization, and relevant edge cases. If no test framework exists, inspect the stack and recommend one before adding it.
+- Ask before creating or modifying automated test code, and write it only after an explicit yes, per `C:/Users/Dell/.codex/test.md`. Existing tests and other checks may run without adding test code. Never delete, skip, or weaken tests to make checks pass.
 - Run relevant tests, lint, type checks, and formatting. Report actual results; never weaken tests to make checks pass.
 - Explain major modifications first; ask before destructive actions. Do not discard user changes, reset hard, or force-push without permission. Use conventional commits.
 - Existing `docs/DEV_WORKFLOW.md` describes personal branches, updating from `main`, and merging completed work. Current user/session branch instructions take precedence. Workflow examples do not independently authorize rebasing shared history, pushing, or merging.
@@ -106,18 +106,18 @@ Assets in `public` use URLs rooted at `/`, without a `public` prefix. Images gen
 
 Sections render in this order, from `src/components/home/`:
 
-| Component                  | Responsibility / anchor                                                      |
-| -------------------------- | ---------------------------------------------------------------------------- |
-| `Hero.tsx`                 | Cohort identity, official brochure download, introduction link               |
-| `UpcomingEventsTicker.tsx` | Announcements, controls, expandable all-announcements view; `#announcements` |
-| `TechnicalSponsors.tsx`    | Five IEEE sponsor logos; `#technical-sponsors`                               |
-| `AboutHultPrize.tsx`       | Competition introduction; `#about`                                           |
-| `EventTimeline.tsx`        | Five event phases and progress state; `#timeline`                            |
-| `FacultySection.tsx`       | Faculty cards and copy-email feedback; `#faculty`                            |
-| `StudentCommittee.tsx`     | Directorate and student teams; `#student-committee`                          |
-| `PreviousCohorts.tsx`      | Nine-image gallery with timer/manual controls; `#cohorts`                    |
-| `PartnerWithUs.tsx`        | Sponsorship CTA and contact link; `#partner`                                 |
-| `ContactSection.tsx`       | Grouped contacts and copy feedback; `#contact`                               |
+| Component                  | Responsibility / anchor                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| `Hero.tsx`                 | Cohort identity, brochure, green pulsing team-registration link, introduction link |
+| `UpcomingEventsTicker.tsx` | Announcements, controls, expandable all-announcements view; `#announcements`       |
+| `TechnicalSponsors.tsx`    | Five IEEE sponsor logos; `#technical-sponsors`                                     |
+| `AboutHultPrize.tsx`       | Competition introduction; `#about`                                                 |
+| `EventTimeline.tsx`        | Five event phases and progress state; `#timeline`                                  |
+| `FacultySection.tsx`       | Faculty cards and copy-email feedback; `#faculty`                                  |
+| `StudentCommittee.tsx`     | Directorate and student teams; `#student-committee`                                |
+| `PreviousCohorts.tsx`      | Nine-image gallery with timer/manual controls; `#cohorts`                          |
+| `PartnerWithUs.tsx`        | Sponsorship CTA and contact link; `#partner`                                       |
+| `ContactSection.tsx`       | Grouped contacts and copy feedback; `#contact`                                     |
 
 The current announcement is **Committee Selection Announced**, with `/docs/Final_Committee_List.pdf`. Its fallback destination is `/#student-committee`, which exists; the normal featured action opens the PDF.
 
@@ -139,11 +139,11 @@ The filename is **`WhatisHultPrize.tsx`**, while its export is **`WhatIsHultPriz
 
 ### Team registration: `src/app/team-registration/page.tsx`
 
-Visible order from `src/components/team-registration/`: `Hero`, `BeforeYouRegister`, `BuildYourTeam`, `ShapeAndProtect`, `PrepareAndPitch`, `EvaluationAndConduct`, `ParticipationCompliance`, `CompetitionUpdatesAgreement`.
+Visible order from `src/components/team-registration/`: `Hero`, `BeforeYouRegister`, `BuildYourTeam`, `ShapeAndProtect`, `PrepareAndPitch`, `EvaluationAndConduct`, `ParticipationCompliance`, `RegisterYourTeams`, `CompetitionUpdatesAgreement`.
 
-This is **guidance, not a registration submission form**. It provides a brochure and rules anchor; there is no submitted application, stored agreement, API call, or server-side validation. `BeforeYouRegister` contains cohort-specific eligibility content, including the February 28, 2027 age cutoff. These are published text, not verified backend rules.
+This page provides guidance and an external Google Form registration link at `https://forms.gle/ucebvgJPFTgdE3JGA`. It does not store applications or agreements, call an API, or validate submissions itself. `BeforeYouRegister` contains cohort-specific eligibility content, including the February 28, 2027 age cutoff. These are published text, not verified backend rules.
 
-Anchors: `#before-you-register`, `#build-your-team`, `#shape-your-venture`, `#prepare-and-pitch`, `#evaluation-conduct`, `#participation-compliance`, `#confidentiality`, `#competition-updates-agreement`.
+Anchors: `#before-you-register`, `#build-your-team`, `#shape-your-venture`, `#prepare-and-pitch`, `#evaluation-conduct`, `#participation-compliance`, `#confidentiality`, `#register-your-teams`, `#competition-updates-agreement`. The hero's “Register your teams now” link targets `#register-your-teams`; existing global smooth scrolling respects reduced-motion preferences.
 
 ### Judges and investors: `src/app/judges-investors/page.tsx`
 
@@ -251,7 +251,7 @@ No deployment workflow, vercel.json, Docker configuration, or hosting credential
 
 These are source observations, not fixes authorized by this documentation task.
 
-1. **No registration submission flow.** The registration page is guidance. Sponsorship uses the contact section; committee applications are closed and disabled.
+1. **Registration uses an external Google Form.** The website does not process submissions. Sponsorship uses the contact section; committee applications are closed and disabled. The older announcement still says registration opens soon and references the official Hult Prize website; confirm updated announcement wording with organisers separately.
 2. **Recruitment stays disabled.** Public footer navigation excludes this route; do not remove its feature gate incidentally.
 3. **Announcement fallback fixed.** The fallback now targets the existing student committee section; the PDF action is unchanged.
 4. **Gallery timer differs from its comment.** PreviousCohorts schedules one timeout from an effect with an empty dependency array. Automatic advancement does not schedule the next timeout; manual controls reset it. Review this if asked to fix continuous autoplay. Initial index is 4, so shrinking below five images also needs an index change.
@@ -281,7 +281,7 @@ Local runtime: Node 26.5.0/npm 11.6.2. The lockfile resolves TypeScript 5.9.3, w
 1. Read current instructions, this handover, and affected source; inspect Git status.
 2. Identify the route, data owner, business constraints, and intentional disabled states.
 3. Implement only the requested scope, preserving user changes and shared contracts.
-4. Add suitable behavior/regression tests; backend changes always require automated coverage.
+4. Ask before adding or modifying automated test code; proceed only after an explicit yes. Run relevant existing checks without weakening coverage.
 5. Format touched files and run relevant tests, lint, type checking, and build. UI changes require actual responsive and interaction review.
 6. Update this handover/README when architecture, commands, configuration, content ownership, flags, or known issues change. Date check results and remove resolved issues.
 7. Report changed files, actual results, blockers, and risks. Commit, push, merge, or deploy only within authorized scope.
@@ -305,3 +305,22 @@ The same audit corrected two broken Android icon URLs in public/favicon/site.web
 Current decisions, security/dependency findings, fixes and verification limits are in [REVIEW_ACTIONS.md](REVIEW_ACTIONS.md). That file supersedes historical verification/tooling notes above. This handover now lives in docs/. Earlier scripts/audit-links.mjs, LINK_AUDIT.md and announcement/project-links test files are absent in the current workspace; do not assume they exist from historical notes. Current regression command: `node --test tests/project-review.test.mjs` (eight tests).
 
 The gallery's old single-timeout bug is fixed; it now reschedules continuously every three seconds. At the user's request, gallery autoplay is always enabled and there is no pause/resume control; global reduced-motion transition styles remain. Empty/singleton ticker behavior and collapsed panel focusability are fixed. The mobile menu handles focus, Escape, scroll restoration and desktop resizing. Child pages no longer add nested main landmarks. Global Tailwind utility overrides were removed. The sibling backend was inspected without implementation changes; no clean dependency audit or production build can be claimed in this environment.
+
+## Team registration calls to action (2026-12-10)
+
+- Added `RegisterYourTeams.tsx` after Participation & Competition Integrity and before Competition Updates. It contains a bold requirement to read all rules and meet eligibility/participation criteria, a prominent Google Form button opening in a new tab, and VIEW MAR POINTS.
+- The MAR points button opens a native `<dialog>` with an accessible title, visible keyboard focus, native focus containment/Escape dismissal, a close button, constrained viewport height, and body scroll locking/restoration on close or unmount. The modal now shows Table II, point 6 from the organiser-supplied MAR PDF: representing CU in competitive events (debate, quiz, hackathons, games and sports), role Participant. District awards 7 points per event/entity with a course cap of 14; state 10/20; national 15/30; international 20/40. Caps apply during the entire course. Other table rows are intentionally excluded.
+- Home `Hero.tsx` now links to `/team-registration` between Event Brochure and Explore Hult Prize. Its light-green gradient button has a border pulse, soft glow and repeating shine sweep, disabled for reduced motion.
+- Team-registration `Hero.tsx` adds “Register your teams now” linking to `#register-your-teams`. The hero uses a viewport minimum height rather than a fixed height, with wrapping actions and bottom padding to accommodate the additional action on small screens.
+- No dependencies, backend logic, test code, commits, or deployments were added. Starting the installed Next.js dev server generated root `AGENTS.md` and `CLAUDE.md`; these are framework-generated agent guidance, not handwritten task changes. Relevant bundled Next.js linking and client-component documentation was read.
+
+Validation on 2026-12-10: `npx tsc --noEmit` passed after runtime edits. `npm run lint` failed before source analysis because typescript-eslint rejects installed TypeScript 7. `npm run build` failed fetching DM Sans and Manrope from Google Fonts. Prettier formatted the changed source files. Actual browser review remains outstanding: the in-app browser could not reach the preview (connection refused/timeout), and native browser selection failed with an expired continuation. Responsive layout, modal interaction/focus restoration, and smooth-scroll behavior require a running-browser check before release. Historical test commands above reference files absent from this checkout; no existing tests were found or executed for this task.
+
+## Registration layout and MAR details follow-up (2026-12-10)
+
+- Read and visually verified the single-page `Introduction_of_Mandatory_Additional_Requirement_Table.pdf` supplied by the user. Point 6 is transcribed into the `marPoints` array and a semantic table in `RegisterYourTeams.tsx`, including the activity description, Participant role, all four awards and course-wide caps. The PDF is source material; it is not copied into public assets.
+- Replaced the original plain registration card with a responsive split layout: a maroon gradient panel using the existing `/images/logos/hult-logo.png`, a white rules/actions panel, and a separate MAR information row. The bold eligibility reminder and external Google Form destination are preserved.
+- Moved the downloadable Event Brochure link from the registration hero into the registration actions. The hero registration link inherits the former brochure button's pink gradient, hover shine, shadow and rounded design, with a downward arrow and the same `#register-your-teams` destination.
+- The homepage registration button now uses a light-green gradient with dark text, an inset highlight, soft glow, pulsing outline and periodic shine. Motion honours reduced-motion preferences; no custom CSS or dependencies were added.
+- Browser review succeeded in the in-app browser at desktop 1440px, tablet 768px and mobile 390px widths. Inspected the split/stacked section, homepage button, registration hero and mobile MAR table. Verified the homepage destination, hero anchor (landing below the fixed header with smooth scroll enabled), single relocated brochure link, modal open/close, Escape focus restoration to VIEW MAR POINTS and body-scroll restoration. No horizontal overflow appeared in the measured mobile/tablet layouts. This supersedes the earlier browser-review blocker. The existing older registration-opens-soon announcement remains a separate content inconsistency noted above.
+- TypeScript passed after these edits; Prettier formatting and `git diff --check` passed. Re-ran lint: blocked before source analysis by installed TypeScript 7 incompatibility. Re-ran production build: blocked fetching DM Sans and Manrope from Google Fonts. No test code was added or modified.
