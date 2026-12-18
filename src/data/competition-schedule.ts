@@ -6,8 +6,8 @@ export type CompetitionDate = {
 // Keep published dates consistent across registration, announcements and timeline.
 export const competitionSchedule = {
   registrationDeadline: {
-    label: "22 December 2026",
-    dateTime: "2026-12-22",
+    label: "28 December 2026",
+    dateTime: "2026-12-28",
   },
   masterclasses: {
     label: "30 January 2027",

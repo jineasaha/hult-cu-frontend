@@ -1,10 +1,10 @@
 # Hult Prize CU: developer and AI-agent handover
 
-Last updated: **2026-12-10**. Initial source baseline: `e4dd22c` (`Improve SEO, add favicon and structured data`). See the latest dated update below for current changes and verification limits. This describes inspected source and local checks, not independently verified production behavior.
+Last updated: **2026-12-18**. Initial source baseline: `e4dd22c` (`Improve SEO, add favicon and structured data`). See the latest dated update below for current changes and verification limits. This describes inspected source and local checks, not independently verified production behavior.
 
-## Current release snapshot (2026-12-10)
+## Current release snapshot (2026-12-18)
 
-- Team Registration includes the Google Form, rules reminder, brochure download, compact two-line deadline notice (22 December 2026), reveal animation and MAR modal containing the supplied point 6 awards/caps. A prominent ₹300 per team fee is the main focus of the left branding panel; payment details are provided inside the Google Form. Homepage and registration hero calls to action guide users to this flow.
+- Team Registration includes the Google Form, rules reminder, brochure download, compact two-line deadline notice (28 December 2026), reveal animation and MAR modal containing the supplied point 6 awards/caps. A prominent ₹300 per team fee is the main focus of the left branding panel; payment details are provided inside the Google Form. Homepage and registration hero calls to action guide users to this flow.
 - Phase 2 is active; Phase 3 is upcoming on 30 January 2027 and Phase 4 on 31 January 2027. `src/data/competition-schedule.ts` keeps dates consistent across timeline, announcements, opening notice and registration. Status changes remain manual.
 - The first-session notice announces registration opening and links to `/team-registration`. Latest Updates replaces committee selection with registration and both January events.
 - The co-organizer section sits before Technical Sponsors. Final approved direction: light blush/white/blue gradient, asymmetric heading and joined white logo panel for IIC-CU and IEEE IMS Society, using `/images/organizers/` assets. This supersedes earlier dark-background/card-layout notes.
@@ -129,12 +129,12 @@ Sections render in this order, from `src/components/home/`:
 | `PartnerWithUs.tsx`        | Sponsorship CTA and contact link; `#partner`                                       |
 | `ContactSection.tsx`       | Grouped contacts and copy feedback; `#contact`                                     |
 
-Current announcements: **Team Registration Is Now Open** (featured, links to `/team-registration`, deadline 22 December 2026), **Upcoming: Capacity Building Masterclasses** (30 January 2027), and **Upcoming: On-Campus Pitch Competition** (31 January 2027). Event announcements link to `/#timeline`. The committee-selection announcement has been removed; its PDF remains available for existing uses.
+Current announcements: **Team Registration Is Now Open** (featured, links to `/team-registration`, deadline 28 December 2026), **Upcoming: Capacity Building Masterclasses** (30 January 2027), and **Upcoming: On-Campus Pitch Competition** (31 January 2027). Event announcements link to `/#timeline`. The committee-selection announcement has been removed; its PDF remains available for existing uses.
 
 `EventTimeline` accepts `active`, `closed`, `upcoming`, and `tba` statuses. Progress chooses the first active phase, otherwise the last closed phase. It switches layout using a 1024px window-width check. Current phases:
 
 1. Core Committee Recruitment — closed.
-2. Team Formation & Registration — active; last date of form submission: 22 December 2026.
+2. Team Formation & Registration — active; last date of form submission: 28 December 2026.
 3. Capacity Building Masterclasses — upcoming, 30 January 2027.
 4. Final Event / On-Campus Pitch Competition — upcoming, 31 January 2027.
 5. Regional & Global Steering — TBA.
@@ -149,11 +149,11 @@ The filename is **`WhatisHultPrize.tsx`**, while its export is **`WhatIsHultPriz
 
 ### Team registration: `src/app/team-registration/page.tsx`
 
-Visible order from `src/components/team-registration/`: `Hero`, `BeforeYouRegister`, `BuildYourTeam`, `ShapeAndProtect`, `PrepareAndPitch`, `EvaluationAndConduct`, `ParticipationCompliance`, `RegisterYourTeams`, `CompetitionUpdatesAgreement`.
+Visible order from `src/components/team-registration/`: `Hero`, `BeforeYouRegister`, `BuildYourTeam`, `EvaluationAndConduct`, `ParticipationCompliance`, `WhatYouNeedToDo`, `RegisterYourTeams`, `CompetitionUpdatesAgreement`. The earlier ShapeAndProtect and PrepareAndPitch components remain in source but are no longer mounted after upstream commit `037c1aa`.
 
 This page provides guidance and an external Google Form registration link at `https://forms.gle/ucebvgJPFTgdE3JGA`. It does not store applications or agreements, call an API, or validate submissions itself. `BeforeYouRegister` contains cohort-specific eligibility content, including the February 28, 2027 age cutoff. These are published text, not verified backend rules.
 
-Anchors: `#before-you-register`, `#build-your-team`, `#shape-your-venture`, `#prepare-and-pitch`, `#evaluation-conduct`, `#participation-compliance`, `#confidentiality`, `#register-your-teams`, `#competition-updates-agreement`. The hero's “Register your teams now” link targets `#register-your-teams`; existing global smooth scrolling respects reduced-motion preferences.
+Anchors: `#before-you-register`, `#build-your-team`, `#evaluation-conduct`, `#participation-compliance`, `#confidentiality`, `#register-your-teams`, `#competition-updates-agreement`. The hero's “Register your teams now” link targets `#register-your-teams`; existing global smooth scrolling respects reduced-motion preferences.
 
 ### Judges and investors: `src/app/judges-investors/page.tsx`
 
@@ -180,7 +180,7 @@ Types in `src/types/university-network.ts`: `Campus { name; commonlyKnownAs? }` 
 
 Retained sections: `HeroSection`, `WhyJoinSection`, `WhoAreWeLookingForSection`, `CommitteeRolesSection`, `WhatWillYouDoSection`, `ImportantDetailsSection`, `BeforeYouApplySection`, `ContactSection`.
 
-Navbar recruitment navigation is commented out and the route is omitted from the sitemap. The active announcement says team registration is now open, with the 22 December 2026 deadline. **The footer now links to available public pages and does not link to the disabled route.** Reopening recruitment needs organizer authorization and review of the flag, navigation/footer, metadata, timeline, announcements, brochures, and real application destination. `BeforeYouApplySection` renders a disabled Applications closed button; the retained hero links to the final committee PDF.
+Navbar recruitment navigation is commented out and the route is omitted from the sitemap. The active announcement says team registration is now open, with the 28 December 2026 deadline. **The footer now links to available public pages and does not link to the disabled route.** Reopening recruitment needs organizer authorization and review of the flag, navigation/footer, metadata, timeline, announcements, brochures, and real application destination. `BeforeYouApplySection` renders a disabled Applications closed button; the retained hero links to the final committee PDF.
 
 ### Other routes
 
@@ -338,7 +338,7 @@ Validation on 2026-12-10: `npx tsc --noEmit` passed after runtime edits. `npm ru
 ## Registration opening and published schedule (2026-12-10)
 
 - Phase 2 is active; the timeline's existing progress calculation advances to its node. Phases 3 and 4 use the new Upcoming display label and show 30 January 2027 and 31 January 2027 respectively. Phase 1 remains closed and Phase 5 remains TBA. The phase layout and progress algorithm are unchanged.
-- Added `src/data/competition-schedule.ts` as the shared date source for the timeline, latest announcements, first-visit notice and registration section. The last date of form submission is 22 December 2026, visibly highlighted in both the Phase 2 timeline entry and the registration actions panel. No cutoff time was supplied or invented.
+- Added `src/data/competition-schedule.ts` as the shared date source for the timeline, latest announcements, first-visit notice and registration section. The last date of form submission is 28 December 2026, visibly highlighted in both the Phase 2 timeline entry and the registration actions panel. No cutoff time was supplied or invented.
 - `AnnouncementModal.tsx` now announces registration opening and includes the deadline. Its primary button says Register your teams now and links to `/team-registration`. Existing once-per-session storage, dismissal, scroll restoration and secondary About action are preserved; users who have already seen the notice in their current tab session will not see it again until a fresh session.
 - `UpcomingEventsTicker.tsx` now contains three updates: registration opening, the masterclasses and the pitch competition. The committee-selection update is removed. Optional `actionLabel` lets registration say Register your team and event updates say View timeline in both compact and expanded views. Existing rotation and controls are preserved; rotation naturally runs now that the list has multiple entries.
 - Browser review at desktop and mobile widths confirmed the updated notice and registration destination, highlighted deadline in the registration section, active Phase 2, upcoming Phases 3/4 and dates, all three expanded announcements, event links to the timeline, and no repeat notice after reload in the same session. TypeScript, Prettier formatting and diff whitespace checks passed. No automated test code was added or modified, and no existing test files were found in this checkout.
@@ -374,3 +374,9 @@ Final light-palette follow-up validation: the running co-organizer section was v
 The right panel retains its original rules heading, bold eligibility reminder, compact deadline, Google Form registration button, brochure download and MAR points action. No payment method, checkout integration or other registration behavior was added. The fee and payment-details location are organiser-supplied information.
 
 Validation: desktop browser visual review confirmed the final left-side placement with 96px amount typography; a 390px rendered-layout check confirmed 72px typography and no horizontal overflow. After the payment note was added, TypeScript (`npx tsc --noEmit`), Prettier checks for both modified files and `git diff --check` all passed. No test code or dependencies were added. Existing lint/build blockers described above were not rerun for this copy/layout change.
+
+## Registration deadline extension (2026-12-18)
+
+Changed the shared registration deadline from 22 December to 28 December 2026 (`2026-12-28`). The timeline, latest registration announcement, opening notice and registration section all consume `competitionSchedule.registrationDeadline`; no component-specific date overrides were required.
+
+Pre-commit validation on 2026-12-18: TypeScript, Prettier checks for the changed schedule/handover and diff whitespace checks passed. Remote main also contains commit `037c1aa`, adding WhatYouNeedToDo and related registration copy; this work is preserved when combining the deadline extension with main. No new test code, dependencies or automatic registration cutoff behavior were introduced.
