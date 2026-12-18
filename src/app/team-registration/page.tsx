@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/team-registration/Hero";
 import { BeforeYouRegister } from "@/components/team-registration/BeforeYouRegister";
 import { BuildYourTeam } from "@/components/team-registration/BuildYourTeam";
-import { PrepareAndPitch } from "@/components/team-registration/PrepareAndPitch";
-import { ShapeAndProtect } from "@/components/team-registration/ShapeAndProtect";
+import { WhatYouNeedToDo } from "@/components/team-registration/WhatYouNeedToDo";
 import { EvaluationAndConduct } from "@/components/team-registration/EvaluationAndConduct";
 import { ParticipationCompliance } from "@/components/team-registration/ParticipationCompliance";
 import { CompetitionUpdatesAgreement } from "@/components/team-registration/CompetitionUpdatesAgreement";
@@ -37,13 +36,11 @@ export default function TeamRegistration() {
 
       <BuildYourTeam />
 
-      <ShapeAndProtect />
-
-      <PrepareAndPitch />
-
       <EvaluationAndConduct />
 
       <ParticipationCompliance />
+
+      <WhatYouNeedToDo />
 
       <RegisterYourTeams />
 

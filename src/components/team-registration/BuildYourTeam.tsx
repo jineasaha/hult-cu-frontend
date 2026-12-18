@@ -123,7 +123,7 @@ export function BuildYourTeam() {
                 </div>
 
                 <p className="mt-3 max-w-xl text-xs leading-5 text-white/50 sm:text-[13px] sm:leading-6">
-                  At least 51% of the competing company's equity must be owned
+                  At least 51% of the competing company&apos;s equity must be owned
                   by eligible team members listed on the Hult Prize application,
                   in accordance with the official Hult Prize terms.
                 </p>

@@ -792,10 +792,10 @@ export function Hero() {
               </a>
 
               <a
-                href="#before-you-register"
-                className="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full border border-white/25 bg-white/[0.035] px-7 font-body text-sm font-semibold text-white/80 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#ffb3d1]/50 hover:bg-white/[0.08] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#ffb3d1]/60 sm:w-auto"
+                href="#what-you-need-to-do"
+                className="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full border border-white/70 bg-linear-to-r from-[#EBA4C2] via-[#FACADE] to-white px-7 font-body text-sm font-bold text-[#591b39] shadow-[0_12px_32px_rgba(255,179,209,0.16)] transition-all duration-300 hover:-translate-y-1 hover:from-[#ffc9df] hover:shadow-[0_16px_38px_rgba(255,179,209,0.25)] focus:outline-none focus:ring-2 focus:ring-[#ffb3d1] focus:ring-offset-2 focus:ring-offset-[#3a1024] sm:w-auto"
               >
-                Explore the Rules
+                See What You Need To Do
                 <svg
                   className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                   viewBox="0 0 20 20"
