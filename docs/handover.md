@@ -4,7 +4,7 @@ Last updated: **2026-12-18**. Initial source baseline: `e4dd22c` (`Improve SEO, 
 
 ## Current release snapshot (2026-12-18)
 
-- Team Registration includes the Google Form, rules reminder, brochure download, compact two-line deadline notice (28 December 2026), reveal animation and MAR modal containing the supplied point 6 awards/caps. A prominent ₹300 per team fee is the main focus of the left branding panel; payment details are provided inside the Google Form. Homepage and registration hero calls to action guide users to this flow.
+- Team Registration includes the Google Form, rules reminder, brochure download, compact two-line deadline notice (5 January 2027), reveal animation and MAR modal containing the supplied point 6 awards/caps. A prominent ₹300 per team fee is the main focus of the left branding panel; payment details are provided inside the Google Form. Homepage and registration hero calls to action guide users to this flow.
 - Phase 2 is active; Phase 3 is upcoming on 30 January 2027 and Phase 4 on 31 January 2027. `src/data/competition-schedule.ts` keeps dates consistent across timeline, announcements, opening notice and registration. Status changes remain manual.
 - The first-session notice announces registration opening and links to `/team-registration`. Latest Updates replaces committee selection with registration and both January events.
 - The co-organizer section sits before Technical Sponsors. Final approved direction: light blush/white/blue gradient, asymmetric heading and joined white logo panel for IIC-CU and IEEE IMS Society, using `/images/organizers/` assets. This supersedes earlier dark-background/card-layout notes.
@@ -129,12 +129,12 @@ Sections render in this order, from `src/components/home/`:
 | `PartnerWithUs.tsx`        | Sponsorship CTA and contact link; `#partner`                                       |
 | `ContactSection.tsx`       | Grouped contacts and copy feedback; `#contact`                                     |
 
-Current announcements: **Team Registration Is Now Open** (featured, links to `/team-registration`, deadline 28 December 2026), **Upcoming: Capacity Building Masterclasses** (30 January 2027), and **Upcoming: On-Campus Pitch Competition** (31 January 2027). Event announcements link to `/#timeline`. The committee-selection announcement has been removed; its PDF remains available for existing uses.
+Current announcements: **Team Registration Is Now Open** (featured, links to `/team-registration`, deadline 5 January 2027), **Upcoming: Capacity Building Masterclasses** (30 January 2027), and **Upcoming: On-Campus Pitch Competition** (31 January 2027). Event announcements link to `/#timeline`. The committee-selection announcement has been removed; its PDF remains available for existing uses.
 
 `EventTimeline` accepts `active`, `closed`, `upcoming`, and `tba` statuses. Progress chooses the first active phase, otherwise the last closed phase. It switches layout using a 1024px window-width check. Current phases:
 
 1. Core Committee Recruitment — closed.
-2. Team Formation & Registration — active; last date of form submission: 28 December 2026.
+2. Team Formation & Registration — active; last date of form submission: 5 January 2027.
 3. Capacity Building Masterclasses — upcoming, 30 January 2027.
 4. Final Event / On-Campus Pitch Competition — upcoming, 31 January 2027.
 5. Regional & Global Steering — TBA.
@@ -180,7 +180,7 @@ Types in `src/types/university-network.ts`: `Campus { name; commonlyKnownAs? }` 
 
 Retained sections: `HeroSection`, `WhyJoinSection`, `WhoAreWeLookingForSection`, `CommitteeRolesSection`, `WhatWillYouDoSection`, `ImportantDetailsSection`, `BeforeYouApplySection`, `ContactSection`.
 
-Navbar recruitment navigation is commented out and the route is omitted from the sitemap. The active announcement says team registration is now open, with the 28 December 2026 deadline. **The footer now links to available public pages and does not link to the disabled route.** Reopening recruitment needs organizer authorization and review of the flag, navigation/footer, metadata, timeline, announcements, brochures, and real application destination. `BeforeYouApplySection` renders a disabled Applications closed button; the retained hero links to the final committee PDF.
+Navbar recruitment navigation is commented out and the route is omitted from the sitemap. The active announcement says team registration is now open, with the 5 January 2027 deadline. **The footer now links to available public pages and does not link to the disabled route.** Reopening recruitment needs organizer authorization and review of the flag, navigation/footer, metadata, timeline, announcements, brochures, and real application destination. `BeforeYouApplySection` renders a disabled Applications closed button; the retained hero links to the final committee PDF.
 
 ### Other routes
 
@@ -380,3 +380,11 @@ Validation: desktop browser visual review confirmed the final left-side placemen
 Changed the shared registration deadline from 22 December to 28 December 2026 (`2026-12-28`). The timeline, latest registration announcement, opening notice and registration section all consume `competitionSchedule.registrationDeadline`; no component-specific date overrides were required.
 
 Pre-commit validation on 2026-12-18: TypeScript, Prettier checks for the changed schedule/handover and diff whitespace checks passed. Remote main also contains commit `037c1aa`, adding WhatYouNeedToDo and related registration copy; this work is preserved when combining the deadline extension with main. No new test code, dependencies or automatic registration cutoff behavior were introduced.
+
+## Single source for published dates
+
+All rendered competition calendar dates now come from `src/data/competition-schedule.ts`: registration deadline (5 January 2027), masterclasses (30 January 2027), pitch competition (31 January 2027), and age-eligibility cutoff (28 February 2027). The last hardcoded eligibility date in `BeforeYouRegister.tsx` now reads this shared configuration.
+
+Edit only the ISO date passed to `createCompetitionDate`, such as `registrationDeadline: createCompetitionDate("2027-01-05")`. The helper derives both `dateTime` and the display label using en-GB formatting with UTC, preventing label/metadata disagreement or timezone shifts. Existing component imports remain compatible. Cohort labels and copyright years are not event calendar dates. This controls website source, not content inside external Google Forms or downloadable PDFs.
+
+Validation: TypeScript and formatting passed. Direct runtime inspection confirmed every generated label matches its ISO date, and a source scan found no month-name or ISO calendar-date literals outside this file. Local browser verification was attempted but localhost:3000 refused the connection; no rendered-browser check is claimed for this update. No test code or dependencies were added.

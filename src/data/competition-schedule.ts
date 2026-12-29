@@ -3,18 +3,25 @@ export type CompetitionDate = {
   dateTime: string;
 };
 
-// Keep published dates consistent across registration, announcements and timeline.
+const dateFormatter = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function createCompetitionDate(dateTime: string): CompetitionDate {
+  return {
+    dateTime,
+    label: dateFormatter.format(new Date(`${dateTime}T00:00:00Z`)),
+  };
+}
+
+// Edit each date here once, using YYYY-MM-DD. Display labels are generated
+// in UTC so server and browser time zones cannot shift the published date.
 export const competitionSchedule = {
-  registrationDeadline: {
-    label: "28 December 2026",
-    dateTime: "2026-12-28",
-  },
-  masterclasses: {
-    label: "30 January 2027",
-    dateTime: "2027-01-30",
-  },
-  pitchCompetition: {
-    label: "31 January 2027",
-    dateTime: "2027-01-31",
-  },
-} satisfies Record<string, CompetitionDate>;
+  registrationDeadline: createCompetitionDate("2027-01-05"),
+  masterclasses: createCompetitionDate("2027-01-30"),
+  pitchCompetition: createCompetitionDate("2027-01-31"),
+  ageEligibilityCutoff: createCompetitionDate("2027-02-28"),
+};

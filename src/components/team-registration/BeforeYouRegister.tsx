@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
+import { competitionSchedule } from "@/data/competition-schedule";
 
 const eligibilityItems = [
   {
@@ -8,8 +9,7 @@ const eligibilityItems = [
   },
   {
     title: "Age requirement",
-    description:
-      "Every team member must be at least 18 years old by February 28, 2027.",
+    description: `Every team member must be at least 18 years old by ${competitionSchedule.ageEligibilityCutoff.label}.`,
   },
   {
     title: "Student status",
